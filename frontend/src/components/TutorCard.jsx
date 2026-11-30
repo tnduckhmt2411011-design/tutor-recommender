@@ -3,9 +3,9 @@ import StackedBarScore from './StackedBarScore'
 import TutorAvatar from './TutorAvatar'
 import SubjectIcon from './SubjectIcon'
 import CriteriaIcon from './CriteriaIcon'
+import MatchGaugeRing from './MatchGaugeRing'
 import {
   formatCurrencyVnd,
-  formatScoreVi,
   formatTeachingMode,
   getTutorProfile,
 } from '../data/tutorsCatalog'
@@ -59,7 +59,7 @@ function TutorCard({ item, priorities }) {
       <div className="tutor-card-header">
         <div className="tutor-rank-group">
           <div className="tutor-avatar-anchor">
-            <TutorAvatar tutorId={item.tutor_id} fullName={item.full_name} size={54} />
+            <TutorAvatar tutorId={item.tutor_id} fullName={item.full_name} size={56} />
             <div className={`rank-mark rank-mark-overlay rank-${item.rank <= 3 ? item.rank : 'other'}`}>
               <span className="rank-num">#{item.rank}</span>
             </div>
@@ -110,13 +110,7 @@ function TutorCard({ item, priorities }) {
         </div>
 
         <div className="tutor-total-score-box">
-          <span className="total-score-label">Điểm tổng hợp S(g)</span>
-          <strong className="total-score-value">
-            {formatScoreVi(item.total_score, 3)}
-          </strong>
-          <span className="total-score-percent">
-            Độ khớp {(Number(item.total_score) * 100).toFixed(1).replace('.', ',')}%
-          </span>
+          <MatchGaugeRing score={item.total_score} isRankOne={isRankOne} />
         </div>
       </div>
 

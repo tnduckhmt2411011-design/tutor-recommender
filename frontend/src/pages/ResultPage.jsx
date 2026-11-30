@@ -13,24 +13,23 @@ import {
   getTutorProfile,
 } from '../data/tutorsCatalog'
 
-
 const cardItemVariants = {
-  hidden: { opacity: 0, y: 48, scale: 0.94 },
+  hidden: { opacity: 0, y: 28, scale: 0.98 },
   visible: (i = 0) => ({
     opacity: 1,
     y: 0,
     scale: 1,
     transition: {
       type: 'spring',
-      stiffness: 160,
-      damping: 18,
-      delay: i * 0.18,
+      stiffness: 220,
+      damping: 24,
+      delay: i * 0.1,
     },
   }),
   exit: {
     opacity: 0,
-    scale: 0.94,
-    transition: { duration: 0.2 },
+    scale: 0.98,
+    transition: { duration: 0.16 },
   },
 }
 
@@ -95,14 +94,30 @@ function ResultPage({
     onUpdatePriorities(presetPriorities)
   }
 
+  const hasRail = status === 'success' || status === 'zero_weight'
+
   return (
     <section className="result-page" aria-live="polite">
       <header className="page-header result-page-header">
-        <div>
-          <h1>Kết quả Gợi ý Gia sư Phù hợp</h1>
+        <div className="result-heading-block">
+          <div className="result-eyebrow">
+            <span className="ref-tag">CN02 · CN03</span>
+            {scenarioMeta && (
+              <span className="result-scenario-note">
+                Kịch bản <strong>{scenarioMeta.id}</strong>{' '}
+                {status === 'zero_weight' ? (
+                  <span className="kpi-zero-note">(Tùy chỉnh: ∑w=0)</span>
+                ) : (
+                  <span>· Kỳ vọng: {scenarioMeta.expected_raw}</span>
+                )}
+              </span>
+            )}
+          </div>
+          <h1>
+            Kết quả Gợi ý <em>Gia sư Phù hợp</em>
+          </h1>
           <p className="subtitle">
-            Mô-đun CN02 & CN03 · Xếp hạng theo tổng điểm có trọng số <var>S(g)</var> giảm dần (phá hòa theo mã hồ sơ <var>tutor_id</var>).
-            Sử dụng bảng điều khiển bên trái để cập nhật lại thứ hạng tức thì.
+            Xếp hạng theo tổng điểm có trọng số <var>S(g)</var> giảm dần (phá hòa theo mã hồ sơ <var>tutor_id</var>). Điều chỉnh trọng số ở bảng bên trái để cập nhật thứ hạng tức thì.
           </p>
         </div>
 
@@ -112,7 +127,7 @@ function ResultPage({
               className={`latency-indicator ${latencyMs < 1500 ? 'latency-good' : 'latency-warn'}`}
               title="Thời gian phản hồi toàn trình API"
             >
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" />
                 <polyline points="12 6 12 12 16 14" />
               </svg>
@@ -126,7 +141,7 @@ function ResultPage({
               className="btn-secondary"
               onClick={onBackToSearch}
             >
-              ← Điều chỉnh điều kiện tìm kiếm (CN01)
+              ← Điều chỉnh điều kiện tìm kiếm <span className="ref-tag">CN01</span>
             </button>
           )}
         </div>
@@ -135,17 +150,6 @@ function ResultPage({
       {/* KPI Strip */}
       <div className="workbench-kpi-strip">
         <div className="kpi-chips">
-          {scenarioMeta && (
-            <span className="kpi-chip kpi-scenario">
-              <span className="kpi-chip-label">Kịch bản:</span>{' '}
-              <strong>{scenarioMeta.id}</strong>{' '}
-              {status === 'zero_weight' ? (
-                <span className="kpi-chip-detail" style={{ color: '#f87171' }}>(Tùy chỉnh: ∑w=0)</span>
-              ) : (
-                <span className="kpi-chip-detail">({scenarioMeta.expected_raw})</span>
-              )}
-            </span>
-          )}
           <span className="kpi-chip">
             <span className="kpi-chip-label">Môn:</span> <strong>{subject}</strong>
           </span>
@@ -173,11 +177,11 @@ function ResultPage({
           </span>
         </div>
 
-        <div className="kpi-funnel">
+        <div className="kpi-funnel" role="status" aria-atomic="true">
           <span className="funnel-step">Kho: <strong>{totalCandidates}</strong> hồ sơ</span>
-          <span className="funnel-arrow">→</span>
+          <span className="funnel-arrow" aria-hidden="true">→</span>
           <span className="funnel-step">Hợp lệ: <strong>{qualifiedCandidates}</strong> ứng viên</span>
-          <span className="funnel-arrow">→</span>
+          <span className="funnel-arrow" aria-hidden="true">→</span>
           <span className="funnel-step funnel-highlight">Top-{topK}: <strong>{results.length}</strong> gợi ý</span>
         </div>
       </div>
@@ -189,15 +193,17 @@ function ResultPage({
       )}
 
       {/* 2-Column Result Workbench */}
-      <div className="results-workbench">
+      <div className={`results-workbench ${hasRail ? '' : 'results-workbench-single'}`}>
         {/* CN03 Rail Bên Trái */}
-        {(status === 'success' || status === 'zero_weight') && (
+        {hasRail && (
           <aside className="cn03-rail" aria-label="Bảng điều chỉnh mức ưu tiên trực tiếp CN03">
             <div className="rail-header">
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-                <h3 style={{ margin: 0 }}>Điều chỉnh mức ưu tiên (CN03)</h3>
+              <div className="rail-header-row">
+                <h3>
+                  Điều chỉnh mức ưu tiên <span className="ref-tag">CN03</span>
+                </h3>
                 {isUpdatingPriorities && (
-                  <span className="cn03-updating-pill">
+                  <span className="cn03-updating-pill" role="status" aria-atomic="true">
                     <span className="spinner-icon-sm" aria-hidden="true" />
                     Đang tính lại...
                   </span>
@@ -210,7 +216,13 @@ function ResultPage({
 
             {totalActiveWeight === 0 && (
               <div className="zero-weight-warning" role="alert">
-                <span className="warning-icon" aria-hidden="true">⚠️</span>
+                <span className="warning-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                    <path d="M12 9v4" />
+                    <path d="M12 17h.01" />
+                  </svg>
+                </span>
                 <div>
                   <strong>Tổng trọng số ∑w_i = 0</strong>
                   <p>Không thể xếp hạng khi ∑w_i = 0; giữ nguyên các ứng viên đạt lọc bắt buộc để chọn lại mức ưu tiên.</p>
@@ -220,7 +232,7 @@ function ResultPage({
 
             {/* Nạp nhanh trọng số */}
             <div className="rail-presets-box">
-              <span className="presets-label">Nạp nhanh trọng số:</span>
+              <span className="presets-label">Nạp nhanh trọng số</span>
               <div className="presets-buttons">
                 <button
                   type="button"
@@ -325,6 +337,7 @@ function ResultPage({
                             key={opt.value}
                             type="button"
                             disabled={isInactive || isUpdatingPriorities}
+                            title={`${opt.label} (w=${opt.weight})`}
                             className={`cn03-step-btn ${isActive ? 'active' : ''}`}
                             onClick={() =>
                               handleCriterionPriorityClick(
@@ -346,21 +359,21 @@ function ResultPage({
           </aside>
         )}
 
-        <main className="results-main">
+        <div className="results-main">
           <AnimatePresence mode="wait">
             {isCalculating ? (
               <motion.div
                 key="skeleton-calculating-state"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                exit={{ opacity: 0, transition: { duration: 0.18 } }}
+                exit={{ opacity: 0, transition: { duration: 0.16 } }}
                 className="tutor-cards-list"
                 role="status"
                 aria-live="polite"
               >
-                <div className="loading-badge" style={{ marginBottom: 8 }}>
+                <div className="loading-badge loading-badge-spaced">
                   <span className="spinner-icon" aria-hidden="true" />
-                  <span>Đang chuẩn hóa 5 tiêu chí & tính toán Top-{topK} tối ưu...</span>
+                  <span>Đang chuẩn hóa 5 tiêu chí &amp; tính toán Top-{topK} tối ưu...</span>
                 </div>
                 <SkeletonLoader count={Math.min(Math.max(1, Number(topK) || 3), 5)} />
               </motion.div>
@@ -384,12 +397,11 @@ function ResultPage({
                         animate="visible"
                         exit="exit"
                         variants={cardItemVariants}
-                        whileHover={{ y: -3, transition: { duration: 0.18 } }}
                       >
                         {delta !== undefined && delta !== 0 && (
                           <motion.div
                             layout="position"
-                            initial={{ opacity: 0, scale: 0.95 }}
+                            initial={{ opacity: 0, scale: 0.96 }}
                             animate={{ opacity: 1, scale: 1 }}
                             className={`rank-delta-indicator ${delta > 0 ? 'delta-up' : 'delta-down'}`}
                           >
@@ -413,21 +425,20 @@ function ResultPage({
               role="region"
               aria-label="Tổng trọng số bằng 0"
             >
-              <div className="state-icon" aria-hidden="true" style={{ color: '#f59e0b' }}>
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <div className="state-icon state-icon-warning" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
                   <line x1="12" y1="9" x2="12" y2="13" />
                   <line x1="12" y1="17" x2="12.01" y2="17" />
                 </svg>
               </div>
-              <h3 style={{ marginTop: 8, marginBottom: 8 }}>Không thể xếp hạng do tổng trọng số bằng 0</h3>
-              <p className="state-message" style={{ maxWidth: 540, margin: '0 auto 16px' }}>
+              <h3>Không thể xếp hạng do tổng trọng số bằng 0</h3>
+              <p className="state-message">
                 Tất cả tiêu chí đang ở mức &ldquo;Bỏ qua&rdquo; (w = 0). Vui lòng chọn mức ưu tiên cho ít nhất một tiêu chí ở bảng điều khiển bên trái để thuật toán tiến hành tính điểm và xếp hạng Top-{topK}.
               </p>
               <button
                 type="button"
-                className="btn-accent-sm"
-                style={{ padding: '8px 16px', fontSize: 13 }}
+                className="btn-primary state-action-btn"
                 onClick={() =>
                   handleQuickPreset({
                     fee: 'medium',
@@ -450,7 +461,7 @@ function ResultPage({
               aria-label="Không tìm thấy gia sư phù hợp"
             >
               <div className="state-icon" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="11" cy="11" r="8" />
                   <path d="M21 21l-4.35-4.35" />
                 </svg>
@@ -483,16 +494,26 @@ function ResultPage({
                   </div>
                 </div>
               )}
+
+              {onBackToSearch && (
+                <button
+                  type="button"
+                  className="btn-secondary state-action-btn"
+                  onClick={onBackToSearch}
+                >
+                  Thay đổi điều kiện tìm kiếm
+                </button>
+              )}
             </div>
           )}
 
           {!isCalculating && status === 'error' && (
             <div className="friendly-state-card state-error" role="alert">
               <h3>Đã xảy ra lỗi khi gợi ý</h3>
-              <p>{message || 'Vui lòng kiểm tra lại thông số đầu vào và thử lại.'}</p>
+              <p className="state-message">{message || 'Vui lòng kiểm tra lại thông số đầu vào và thử lại.'}</p>
             </div>
           )}
-        </main>
+        </div>
       </div>
     </section>
   )

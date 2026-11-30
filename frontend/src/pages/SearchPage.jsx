@@ -5,6 +5,7 @@ import { GOAL_PRESETS } from '../data/goalPresets'
 import SubjectIcon from '../components/SubjectIcon'
 import CriteriaIcon from '../components/CriteriaIcon'
 import SkeletonLoader from '../components/SkeletonLoader'
+import WeightRadarViz from '../components/WeightRadarViz'
 import {
   CRITERIA_LIST,
   DAYS_OF_WEEK,
@@ -18,15 +19,15 @@ import {
 
 const SCHEDULE_PATTERNS = [
   {
-    label: 'Tối cả tuần (T2-CN)',
+    label: 'Tối cả tuần (T2–CN)',
     slots: ['T2-tối', 'T3-tối', 'T4-tối', 'T5-tối', 'T6-tối', 'T7-tối', 'CN-tối'],
   },
   {
-    label: 'Hai ngày cuối tuần (T7-CN)',
+    label: 'Cuối tuần (T7–CN)',
     slots: ['T7-sáng', 'T7-chiều', 'T7-tối', 'CN-sáng', 'CN-chiều', 'CN-tối'],
   },
   {
-    label: 'Tối ngày thường (T2-T6)',
+    label: 'Tối ngày thường (T2–T6)',
     slots: ['T2-tối', 'T3-tối', 'T4-tối', 'T5-tối', 'T6-tối'],
   },
 ]
@@ -261,27 +262,47 @@ function SearchPage({
 
   return (
     <div className="search-page">
-      {/* Hero Banner Section */}
+      {/* Asymmetric Editorial Split Hero */}
       <motion.header
         className="hero-banner"
-        initial={{ opacity: 0, y: -12 }}
+        initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
+        transition={{ duration: 0.32 }}
       >
-        <div className="hero-content">
-          <div className="hero-badge">
-            <span className="hero-sparkle" aria-hidden="true">✦</span>
-            <span>Mô hình Tối ưu Đa tiêu chí (Weighted Scoring)</span>
+        <div className="hero-split-grid">
+          <div className="hero-copy-col">
+            <div className="hero-badge">
+              <span className="hero-badge-dot" aria-hidden="true" />
+              <span>Content-Based Filtering · Weighted Scoring</span>
+            </div>
+
+            <h1 className="hero-title">
+              Tìm kiếm &amp; Khuyến nghị <em>Gia sư Lý tưởng</em>
+            </h1>
+            <p className="hero-subtitle">
+              Cá nhân hóa điều kiện học tập và trọng số ưu tiên theo 5 tiêu chí: Học phí, Khu vực, Kinh nghiệm, Đánh giá và Lịch rảnh — minh bạch từng phần đóng góp vào điểm số <var>S(g)</var>.
+            </p>
+
+            <div className="hero-stats-row">
+              <span className="hero-stat-pill"><strong>16</strong> Hồ sơ gia sư</span>
+              <span className="hero-stat-pill"><strong>14</strong> Kịch bản kiểm thử</span>
+              <span className="hero-stat-pill"><strong>5</strong> Tiêu chí chuẩn hóa</span>
+              <span className="hero-stat-pill highlight-pill"><strong>100%</strong> Minh bạch đóng góp</span>
+            </div>
           </div>
-          <h1 className="hero-title">Tìm kiếm & Khuyến nghị Gia sư Lý tưởng</h1>
-          <p className="hero-subtitle">
-            Cá nhân hóa điều kiện học tập, tối ưu hóa điểm số <var>S(g)</var> dựa trên 5 tiêu chí: Học phí, Khu vực, Kinh nghiệm, Đánh giá và Lịch rảnh.
-          </p>
-          <div className="hero-stats-row">
-            <span className="hero-stat-pill"><strong>16</strong> Hồ sơ gia sư</span>
-            <span className="hero-stat-pill"><strong>14</strong> Kịch bản thực nghiệm</span>
-            <span className="hero-stat-pill"><strong>5</strong> Tiêu chí chuẩn hóa</span>
-            <span className="hero-stat-pill highlight-pill"><strong>100%</strong> Minh bạch đóng góp</span>
+
+          <div className="hero-viz-col">
+            <WeightRadarViz
+              priorities={normalizedPriorities}
+              isOnlineMode={isOnlineMode}
+              preferredDistrict={preferredDistrict}
+              maxBudgetVnd={maxBudgetVnd}
+              timeSlots={timeSlots}
+              onSelectCriterion={(key) => {
+                const el = document.getElementById(`criterion-row-${key}`)
+                el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+              }}
+            />
           </div>
         </div>
       </motion.header>
@@ -293,10 +314,10 @@ function SearchPage({
       >
         <div className="scenario-strip-header">
           <div className="strip-title-group">
-            <span className="strip-title">Kịch bản thực nghiệm (Bảng 5.3 · KB01 - KB14):</span>
+            <span className="strip-title">Kịch bản thực nghiệm</span>
             <label
               className="auto-run-toggle"
-              title="Khi bật: Click kịch bản sẽ chạy và chuyển thẳng đến trang kết quả. Khi tắt: Nạp thông số vào biểu mẫu để tùy chỉnh."
+              title="Khi bật: Bấm kịch bản sẽ chạy và chuyển thẳng đến trang kết quả. Khi tắt: Nạp thông số vào biểu mẫu để tùy chỉnh."
             >
               <input
                 type="checkbox"
@@ -309,7 +330,7 @@ function SearchPage({
           {scenarioMeta && (
             <div className="scenario-active-wrap">
               <span className="scenario-active-indicator">
-                Đang nạp: <strong>{scenarioMeta.id}</strong> (Kỳ vọng: {scenarioMeta.expected_raw})
+                Đang nạp: <strong>{scenarioMeta.id}</strong> · Kỳ vọng: {scenarioMeta.expected_raw}
               </span>
               {!autoRunScenario && (
                 <button
@@ -329,12 +350,11 @@ function SearchPage({
             const isSelected = scenarioMeta?.id === sc.id
             return (
               <motion.button
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.94 }}
+                whileTap={{ scale: 0.96 }}
                 key={sc.id}
                 type="button"
                 disabled={isLoading}
-                title={`${sc.title} - Kỳ vọng: ${sc.expected_raw}`}
+                title={`${sc.title} — Kỳ vọng: ${sc.expected_raw}`}
                 className={`scenario-chip ${isSelected ? 'active' : ''}`}
                 onClick={() => handleSelectScenario(sc)}
               >
@@ -351,7 +371,13 @@ function SearchPage({
           {/* Cột 1: Thông tin nhu cầu học tập & Lịch rảnh */}
           <section className="panel col-main">
             <div className="panel-header">
-              <h2>1. Thông tin nhu cầu học tập (Bảng 3.4)</h2>
+              <div className="panel-heading-group">
+                <div className="panel-title-row">
+                  <span className="panel-index" aria-hidden="true">01</span>
+                  <h2>Thông tin nhu cầu học tập</h2>
+                </div>
+                <p className="field-hint">Điều kiện lọc bắt buộc và thông số đầu vào của người học.</p>
+              </div>
               <button
                 type="button"
                 className="btn-secondary"
@@ -492,19 +518,19 @@ function SearchPage({
             <div className="schedule-section">
               <div className="schedule-header">
                 <h3>Khung thời gian rảnh trong tuần</h3>
-                <span className="field-hint">
+                <span className="schedule-count-pill">
                   {timeSlots.length > 0
                     ? `Đã chọn: ${timeSlots.length} buổi`
-                    : 'Đã chọn: Chưa chọn (không tính tiêu chí lịch rảnh)'}
+                    : 'Chưa chọn (không tính lịch rảnh)'}
                 </span>
               </div>
 
               <div className="schedule-power-bar">
-                <span className="power-bar-title">Mẫu chọn nhanh:</span>
+                <span className="power-bar-title">Mẫu nhanh:</span>
                 <div className="power-bar-buttons">
                   {SCHEDULE_PATTERNS.map((pattern) => (
                     <motion.button
-                      whileTap={{ scale: 0.94 }}
+                      whileTap={{ scale: 0.96 }}
                       key={pattern.label}
                       type="button"
                       className="power-pill-btn"
@@ -514,9 +540,9 @@ function SearchPage({
                     </motion.button>
                   ))}
                   <motion.button
-                    whileTap={{ scale: 0.94 }}
+                    whileTap={{ scale: 0.96 }}
                     type="button"
-                    className="power-pill-btn"
+                    className="power-pill-btn power-pill-clear"
                     onClick={() => handleApplySchedulePattern([])}
                   >
                     Bỏ chọn tất cả
@@ -544,7 +570,7 @@ function SearchPage({
                           return (
                             <td key={slotKey}>
                               <motion.button
-                                whileTap={{ scale: 0.92 }}
+                                whileTap={{ scale: 0.94 }}
                                 type="button"
                                 className={`slot-button ${isSelected ? 'selected' : ''}`}
                                 onClick={() => handleToggleTimeSlot(slotKey)}
@@ -566,10 +592,13 @@ function SearchPage({
           {/* Cột 2: Mức độ ưu tiên 5 tiêu chí */}
           <section className="panel col-side">
             <div className="panel-header">
-              <div>
-                <h2>2. Mức độ ưu tiên cho 5 tiêu chí (Bảng 3.5)</h2>
+              <div className="panel-heading-group">
+                <div className="panel-title-row">
+                  <span className="panel-index" aria-hidden="true">02</span>
+                  <h2>Mức độ ưu tiên 5 tiêu chí</h2>
+                </div>
                 <p className="field-hint">
-                  Trọng số: Bỏ qua (w = 0), Thấp (w = 1), Trung bình (w = 2, mặc định), Cao (w = 3).
+                  Trọng số: Bỏ qua (w=0), Thấp (w=1), Trung bình (w=2), Cao (w=3).
                 </p>
               </div>
             </div>
@@ -614,6 +643,7 @@ function SearchPage({
                 return (
                   <div
                     key={criterion.key}
+                    id={`criterion-row-${criterion.key}`}
                     className={`criterion-card ${isCriterionDisabled ? 'disabled' : ''}`}
                   >
                     <div className="criterion-header">
@@ -638,15 +668,15 @@ function SearchPage({
                         const isActive = currentLevel === opt.value
                         return (
                           <motion.button
-                            whileTap={!isCriterionDisabled ? { scale: 0.95 } : undefined}
+                            whileTap={!isCriterionDisabled ? { scale: 0.96 } : undefined}
                             key={opt.value}
                             type="button"
                             disabled={isCriterionDisabled}
+                            title={`${opt.label} (w=${opt.weight})`}
                             className={`seg-btn ${isActive ? 'active' : ''}`}
                             onClick={() =>
                               handlePriorityChange(criterion.key, opt.value)
                             }
-                            style={{ position: 'relative' }}
                           >
                             {isActive && (
                               <motion.div
@@ -655,8 +685,8 @@ function SearchPage({
                                 transition={{ type: 'spring', stiffness: 450, damping: 32 }}
                               />
                             )}
-                            <span className="seg-label" style={{ position: 'relative', zIndex: 1 }}>{opt.shortLabel || opt.label}</span>
-                            <span className="seg-weight" style={{ position: 'relative', zIndex: 1 }}>w={opt.weight}</span>
+                            <span className="seg-label">{opt.shortLabel || opt.label}</span>
+                            <span className="seg-weight">w={opt.weight}</span>
                           </motion.button>
                         )
                       })}
@@ -691,9 +721,14 @@ function SearchPage({
         )}
 
         <div className="submit-bar">
+          <div className="submit-bar-summary">
+            <span className="submit-meta-label">Truy vấn hiện tại:</span>
+            <span className="submit-meta-val">
+              {subject} · {learningMode === 'online' ? 'Trực tuyến' : learningMode === 'in_person' ? (preferredDistrict || 'Trực tiếp') : 'Linh hoạt'} · Top-{topK}
+            </span>
+          </div>
           <motion.button
             whileTap={!isLoading ? { scale: 0.98 } : undefined}
-            whileHover={!isLoading ? { y: -1 } : undefined}
             type="submit"
             className="btn-primary btn-large"
             disabled={isLoading}
@@ -701,7 +736,7 @@ function SearchPage({
             {isLoading ? (
               <span className="btn-loading-content">
                 <span className="spinner-icon" aria-hidden="true" />
-                <span>Đang tính điểm & xếp hạng...</span>
+                <span>Đang tính điểm &amp; xếp hạng...</span>
               </span>
             ) : (
               <span>Tìm gia sư phù hợp →</span>

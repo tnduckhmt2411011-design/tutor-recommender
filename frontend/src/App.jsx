@@ -12,16 +12,20 @@ import './App.css'
 function App() {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('tutor_theme') || 'dark'
+      return localStorage.getItem('tutor_theme_v2') || 'light'
     } catch {
-      return 'dark'
+      return 'light'
     }
   })
 
   useEffect(() => {
     try {
       document.documentElement.setAttribute('data-theme', theme)
-      localStorage.setItem('tutor_theme', theme)
+      localStorage.setItem('tutor_theme_v2', theme)
+      const metaTheme = document.querySelector('meta[name="theme-color"]')
+      if (metaTheme) {
+        metaTheme.setAttribute('content', theme === 'dark' ? '#0B0F1A' : '#F0EEE9')
+      }
     } catch {
       // fallback
     }
@@ -43,6 +47,10 @@ function App() {
   })
 
   const [activeTab, setActiveTab] = useState('search')
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [activeTab])
   const [recommendationResult, setRecommendationResult] = useState(null)
   const [isLoading, setIsLoading] = useState(false)
   const [apiError, setApiError] = useState('')
@@ -164,86 +172,126 @@ function App() {
   }
 
   return (
-    <main className="app-container">
-      <nav className="workflow-nav" aria-label="Điều hướng các bước khuyến nghị">
-        <div className="workflow-tabs-group">
-          <button
-            type="button"
-            className={`workflow-tab ${activeTab === 'search' ? 'active' : ''}`}
-            onClick={() => setActiveTab('search')}
-          >
-            <span className="step-num">1</span>
-            <span>Nhập nhu cầu & Trọng số (CN01)</span>
-          </button>
+    <div className="app-shell">
+      <header className="app-topbar">
+        <div className="topbar-inner">
+          <div className="app-brand">
+            <span className="brand-mark">
+              <img
+                src="/logo-tutormatch.webp"
+                alt="TutorMatch"
+                className="brand-logo-img"
+                width="40"
+                height="40"
+              />
+            </span>
+            <div className="brand-copy">
+              <span className="brand-name">
+                Tutor<em>Match</em>
+              </span>
+              <span className="brand-sub">KHUYẾN NGHỊ ĐA TIÊU CHÍ</span>
+            </div>
+          </div>
+
+          <nav className="workflow-nav" aria-label="Điều hướng các bước khuyến nghị">
+            <div className="workflow-tabs-group">
+              <button
+                type="button"
+                className={`workflow-tab ${activeTab === 'search' ? 'active' : ''}`}
+                onClick={() => setActiveTab('search')}
+              >
+                <span className="step-num">1</span>
+                <span className="tab-title">Nhu cầu &amp; Ưu tiên</span>
+                <span className="tab-ref-tag">CN01</span>
+              </button>
+
+              <button
+                type="button"
+                className={`workflow-tab ${activeTab === 'result' ? 'active' : ''}`}
+                disabled={!recommendationResult}
+                onClick={() => setActiveTab('result')}
+              >
+                <span className="step-num">2</span>
+                <span className="tab-title">Kết quả Top-{searchForm.topK} &amp; Tinh chỉnh</span>
+                <span className="tab-ref-tag">CN02 · CN03</span>
+              </button>
+            </div>
+          </nav>
 
           <button
             type="button"
-            className={`workflow-tab ${activeTab === 'result' ? 'active' : ''}`}
-            disabled={!recommendationResult}
-            onClick={() => setActiveTab('result')}
+            className="theme-toggle-btn"
+            onClick={toggleTheme}
+            title={`Chuyển sang chế độ ${theme === 'dark' ? 'sáng' : 'tối'}`}
+            aria-label={`Chế độ giao diện: ${theme === 'dark' ? 'Tối' : 'Sáng'}. Nhấn để chuyển sang chế độ ${theme === 'dark' ? 'Sáng' : 'Tối'}.`}
           >
-            <span className="step-num">2</span>
-            <span>
-              Kết quả Top-{searchForm.topK} & Điều chỉnh trực tiếp (CN02 + CN03)
+            <span className="theme-toggle-icon" aria-hidden="true">
+              {theme === 'dark' ? (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2" />
+                  <path d="M12 20v2" />
+                  <path d="m4.93 4.93 1.41 1.41" />
+                  <path d="m17.66 17.66 1.41 1.41" />
+                  <path d="M2 12h2" />
+                  <path d="M20 12h2" />
+                  <path d="m6.34 17.66-1.41 1.41" />
+                  <path d="m19.07 4.93-1.41 1.41" />
+                </svg>
+              ) : (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                </svg>
+              )}
             </span>
+            <span>{theme === 'dark' ? 'Sáng' : 'Tối'}</span>
           </button>
         </div>
+      </header>
 
-        <button
-          type="button"
-          className="theme-toggle-btn"
-          onClick={toggleTheme}
-          title={`Chuyển sang chế độ ${theme === 'dark' ? 'sáng' : 'tối'}`}
-          aria-label={`Chế độ giao diện: ${theme === 'dark' ? 'Tối' : 'Sáng'}. Nhấn để đổi.`}
-        >
-          <span className="theme-toggle-icon" aria-hidden="true">
-            {theme === 'dark' ? '☀️' : '🌙'}
-          </span>
-          <span>{theme === 'dark' ? 'Chế độ Sáng' : 'Chế độ Tối'}</span>
-        </button>
-      </nav>
-
-      <AnimatePresence mode="wait">
-        {activeTab === 'search' ? (
-          <motion.div
-            key="search-step"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <SearchPage
-              searchForm={searchForm}
-              onChangeSearchForm={setSearchForm}
-              onSubmitSearch={handleSubmitSearch}
-              onApplyScenario={handleApplyScenario}
-              isLoading={isLoading}
-              apiError={apiError}
-            />
-          </motion.div>
-        ) : (
-          <motion.div
-            key="result-step"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <ResultPage
-              recommendationResult={recommendationResult}
-              searchContext={searchForm}
-              onBackToSearch={() => setActiveTab('search')}
-              onUpdatePriorities={handleUpdatePrioritiesLive}
-              isUpdatingPriorities={isLoading && !!recommendationResult}
-              isCalculating={isLoading && !recommendationResult}
-              latencyMs={latencyMs}
-              apiError={apiError}
-              rankDeltas={rankDeltas}
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </main>
+      <main className="app-container">
+        <AnimatePresence mode="wait">
+          {activeTab === 'search' ? (
+            <motion.div
+              key="search-step"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
+            >
+              <SearchPage
+                searchForm={searchForm}
+                onChangeSearchForm={setSearchForm}
+                onSubmitSearch={handleSubmitSearch}
+                onApplyScenario={handleApplyScenario}
+                isLoading={isLoading}
+                apiError={apiError}
+              />
+            </motion.div>
+          ) : (
+            <motion.div
+              key="result-step"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}
+            >
+              <ResultPage
+                recommendationResult={recommendationResult}
+                searchContext={searchForm}
+                onBackToSearch={() => setActiveTab('search')}
+                onUpdatePriorities={handleUpdatePrioritiesLive}
+                isUpdatingPriorities={isLoading && !!recommendationResult}
+                isCalculating={isLoading && !recommendationResult}
+                latencyMs={latencyMs}
+                apiError={apiError}
+                rankDeltas={rankDeltas}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </main>
+    </div>
   )
 }
 

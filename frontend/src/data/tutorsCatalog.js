@@ -217,36 +217,36 @@ export const CRITERIA_META = [
     key: 'fee',
     label: 'Học phí',
     shortLabel: 'Học phí',
-    color: '#10b981', // Emerald
-    bgLight: 'rgba(16, 185, 129, 0.15)',
+    color: '#047857', // Emerald 700 (5.48:1 with white)
+    bgLight: 'rgba(4, 120, 87, 0.12)',
   },
   {
     key: 'district',
     label: 'Khu vực',
     shortLabel: 'Khu vực',
-    color: '#0ea5e9', // Sky Blue
-    bgLight: 'rgba(14, 165, 233, 0.15)',
+    color: '#0369A1', // Sky 700 (5.93:1 with white)
+    bgLight: 'rgba(3, 105, 161, 0.12)',
   },
   {
     key: 'experience',
     label: 'Kinh nghiệm',
     shortLabel: 'Kinh nghiệm',
-    color: '#8b5cf6', // Violet
-    bgLight: 'rgba(139, 92, 246, 0.15)',
+    color: '#6D28D9', // Violet 700 (7.10:1 with white)
+    bgLight: 'rgba(109, 40, 217, 0.12)',
   },
   {
     key: 'rating',
     label: 'Đánh giá',
     shortLabel: 'Đánh giá',
-    color: '#f59e0b', // Amber
-    bgLight: 'rgba(245, 158, 11, 0.15)',
+    color: '#B45309', // Amber 700 (5.02:1 with white)
+    bgLight: 'rgba(180, 83, 9, 0.12)',
   },
   {
     key: 'availability',
     label: 'Lịch rảnh',
     shortLabel: 'Lịch rảnh',
-    color: '#f43f5e', // Rose
-    bgLight: 'rgba(244, 63, 94, 0.15)',
+    color: '#BE185D', // Rose 700 (6.04:1 with white)
+    bgLight: 'rgba(190, 24, 93, 0.12)',
   },
 ]
 
