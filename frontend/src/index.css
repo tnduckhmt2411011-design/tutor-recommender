@@ -1,87 +1,148 @@
 :root {
-  /* Hybrid Modern Studio — Slate Dark Mode default */
-  --ground: #0b0f19;       /* Slate 950 deep canvas */
-  --surface: #111827;      /* Slate 900 card surface */
-  --raised: #1f2937;       /* Slate 800 elevation & inputs */
-  --active: #374151;       /* Slate 700 active item */
-  --border: #374151;       /* Slate 700 crisp 1px borders */
-  --rule: #1e293b;         /* Slate 800 subtle divider */
-  --control: #4b5563;      /* Slate 600 controls & scrollbars */
-  --control-hover: #6b7280;/* Slate 500 hover */
+  /* Light Mode (default) — Luminous Atelier: Cloud Dancer x Obsidian Ink x Luminous Blue x Champagne Gold */
+  --ground: #F0EEE9;
+  --surface: #FFFFFF;
+  --raised: #F7F5F0;
+  --active: #EAE6DD;
+  --border: #E2DED5;
+  --rule: #EAE6DD;
+  --control: #C8C2B6;
+  --control-hover: #9E988C;
 
-  --text: #f3f4f6;         /* Slate 100 body text */
-  --text-h: #ffffff;       /* Pure white headings */
-  --muted: #9ca3af;        /* Slate 400 secondary text */
-  --faint: #6b7280;        /* Slate 500 subtle text */
+  --text: #1C1B19;
+  --text-h: #0F0E0C;
+  --muted: #5F5B53;
+  --faint: #8A857B;
 
-  --accent: #10b981;       /* Tremor Emerald accent */
-  --accent-soft: rgba(16, 185, 129, 0.12);
-  --accent-border: rgba(16, 185, 129, 0.4);
+  --primary: #3B6FD9;
+  --primary-ink: #FFFFFF;
+  --primary-hover: #2F5EC4;
+  --accent: #2F5EC4;
+  --accent-soft: #E6EDFB;
+  --accent-border: #B9CCF4;
 
-  --primary: #10b981;
-  --primary-ink: #ffffff;
-  --primary-hover: #059669;
+  --gold: #8F5D0A;
+  --gold-bg: #FBF4E4;
+  --gold-border: #E8D2A2;
 
-  --positive: #34d399;     /* Emerald 400 */
-  --positive-bg: rgba(16, 185, 129, 0.15);
-  --positive-border: rgba(16, 185, 129, 0.35);
+  --obsidian: #0E1320;
+  --obsidian-raised: #171F32;
+  --obsidian-border: rgba(240, 238, 233, 0.14);
+  --obsidian-rule: rgba(240, 238, 233, 0.10);
+  --obsidian-text: #F0EEE9;
+  --obsidian-muted: #A9B1C4;
+  --obsidian-accent: #82A8FF;
+  --obsidian-accent-soft: rgba(130, 168, 255, 0.16);
+  --obsidian-accent-border: rgba(130, 168, 255, 0.36);
+  --obsidian-gold: #E5B65C;
+  --obsidian-gold-soft: rgba(229, 182, 92, 0.15);
+  --obsidian-gold-border: rgba(229, 182, 92, 0.38);
 
-  --warning: #fbbf24;      /* Amber 400 */
-  --warning-bg: rgba(245, 158, 11, 0.15);
-  --warning-border: rgba(245, 158, 11, 0.35);
+  --positive: #166534;
+  --positive-bg: #E8F5EC;
+  --positive-border: #BFE3CB;
 
-  --negative: #f87171;     /* Rose 400 */
-  --negative-bg: rgba(239, 68, 68, 0.15);
-  --negative-border: rgba(239, 68, 68, 0.35);
+  --warning: #92400E;
+  --warning-bg: #FFF4DE;
+  --warning-border: #F3D79B;
 
-  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --negative: #B42318;
+  --negative-bg: #FDECEA;
+  --negative-border: #F5C2BC;
 
-  font: 15px/1.5 var(--sans);
-  letter-spacing: -0.005em;
+  --radius-card: 16px;
+  --radius-ctl: 10px;
+  --radius-pill: 999px;
+
+  --shadow-1: 0 1px 2px rgba(14, 19, 32, 0.05), 0 8px 24px -4px rgba(14, 19, 32, 0.06);
+  --shadow-hover: 0 6px 16px rgba(14, 19, 32, 0.09), 0 14px 32px -6px rgba(14, 19, 32, 0.08);
+  --obsidian-shadow: 0 18px 42px -12px rgba(14, 19, 32, 0.36), 0 4px 12px rgba(14, 19, 32, 0.18);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --dur-fast: 150ms;
+  --dur: 220ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  font: 16px/1.5 var(--sans);
+  letter-spacing: -0.006em;
   color: var(--text);
   background-color: var(--ground);
+  color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Warm Light Mode */
-[data-theme="light"] {
-  --ground: #f8fafc;
-  --surface: #ffffff;
-  --raised: #f1f5f9;
-  --active: #e2e8f0;
-  --border: #e2e8f0;
-  --rule: #edf0f2;
-  --control: #cbd5e1;
-  --control-hover: #94a3b8;
+/* Dark Mode — Deep Obsidian Studio */
+[data-theme="dark"] {
+  --ground: #0B0F1A;
+  --surface: #131929;
+  --raised: #1C2438;
+  --active: #26314A;
+  --border: #28324A;
+  --rule: #20293D;
+  --control: #46506B;
+  --control-hover: #647194;
 
-  --text: #0f172a;
-  --text-h: #020617;
-  --muted: #64748b;
-  --faint: #94a3b8;
+  --text: #ECEAE4;
+  --text-h: #FFFFFF;
+  --muted: #A9B1C4;
+  --faint: #7C8499;
 
-  --accent: #0d9488;
-  --accent-soft: rgba(13, 148, 136, 0.08);
-  --accent-border: #99f6e4;
+  --primary: #7FA2F0;
+  --primary-ink: #0B1020;
+  --primary-hover: #9AB6F4;
+  --accent: #8FB0F5;
+  --accent-soft: rgba(127, 162, 240, 0.15);
+  --accent-border: rgba(127, 162, 240, 0.40);
 
-  --primary: #0f172a;
-  --primary-ink: #ffffff;
-  --primary-hover: #1e293b;
+  --gold: #E5B65C;
+  --gold-bg: rgba(229, 182, 92, 0.14);
+  --gold-border: rgba(229, 182, 92, 0.36);
 
-  --positive: #16a34a;
-  --positive-bg: #f0fdf4;
-  --positive-border: #bbf7d0;
+  --obsidian: #070A12;
+  --obsidian-raised: #111726;
+  --obsidian-border: rgba(130, 168, 255, 0.24);
+  --obsidian-rule: rgba(240, 238, 233, 0.10);
+  --obsidian-text: #F0EEE9;
+  --obsidian-muted: #A9B1C4;
+  --obsidian-accent: #82A8FF;
+  --obsidian-accent-soft: rgba(130, 168, 255, 0.16);
+  --obsidian-accent-border: rgba(130, 168, 255, 0.38);
+  --obsidian-gold: #E5B65C;
+  --obsidian-gold-soft: rgba(229, 182, 92, 0.15);
+  --obsidian-gold-border: rgba(229, 182, 92, 0.38);
 
-  --warning: #d97706;
-  --warning-bg: #fffbeb;
-  --warning-border: #fde68a;
+  --positive: #5DD39E;
+  --positive-bg: rgba(93, 211, 158, 0.14);
+  --positive-border: rgba(93, 211, 158, 0.35);
 
-  --negative: #dc2626;
-  --negative-bg: #fef2f2;
-  --negative-border: #fecaca;
+  --warning: #F5C063;
+  --warning-bg: rgba(245, 192, 99, 0.14);
+  --warning-border: rgba(245, 192, 99, 0.35);
+
+  --negative: #F59184;
+  --negative-bg: rgba(245, 145, 132, 0.14);
+  --negative-border: rgba(245, 145, 132, 0.35);
+
+  --shadow-1: 0 2px 6px rgba(0, 0, 0, 0.28), 0 12px 28px rgba(0, 0, 0, 0.32);
+  --shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.40), 0 16px 36px rgba(0, 0, 0, 0.38);
+  --obsidian-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.65);
+
+  color-scheme: dark;
 }
 
 *, *::before, *::after {
@@ -97,8 +158,21 @@ body {
   margin: 0;
   padding: 0;
   background-color: var(--ground);
+  background-image:
+    radial-gradient(ellipse 75% 420px at 82% -80px, rgba(59, 111, 217, 0.10), transparent 70%),
+    radial-gradient(ellipse 55% 320px at 14% -60px, rgba(143, 93, 10, 0.06), transparent 70%),
+    radial-gradient(rgba(14, 19, 32, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
   color: var(--text);
   min-height: 100vh;
+}
+
+[data-theme="dark"] body {
+  background-image:
+    radial-gradient(ellipse 75% 420px at 82% -80px, rgba(127, 162, 240, 0.14), transparent 70%),
+    radial-gradient(ellipse 55% 320px at 14% -60px, rgba(229, 182, 92, 0.07), transparent 70%),
+    radial-gradient(rgba(240, 238, 233, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
 }
 
 #root {
@@ -116,23 +190,37 @@ button, input, select, textarea {
   color: inherit;
 }
 
+button:not(:disabled),
+a,
+select:not(:disabled),
+input[type="checkbox"]:not(:disabled),
+label:has(input[type="checkbox"]) {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled {
+  cursor: not-allowed;
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 ::selection {
-  background-color: var(--accent);
-  color: #ffffff;
+  background-color: var(--primary);
+  color: var(--primary-ink);
 }
 
-/* Custom crisp scrollbars (Impeccable craft surface) */
+/* Scrollbars */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--control) transparent;
@@ -168,10 +256,19 @@ pre,
 
 code {
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 12.5px;
   padding: 2px 6px;
   background-color: var(--raised);
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 6px;
   color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

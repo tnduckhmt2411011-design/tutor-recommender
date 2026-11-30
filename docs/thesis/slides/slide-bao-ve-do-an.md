@@ -479,7 +479,7 @@
 
 **Lời thoại**
 
-“Hình 4.1 là ảnh chụp màn hình nhập nhu cầu CN01 trên thực tế. Người học điền tiêu chí bên trái và chọn mức ưu tiên bên phải. Ngoài ra, nhóm bố trí thanh nạp nhanh 14 kịch bản KB01–KB14 ở phía trên để tiện kiểm chứng, cùng ô chọn Mục tiêu học tập giúp gợi ý nhanh bộ mức ưu tiên khởi đầu.”
+“Hình 4.1 là ảnh chụp màn hình nhập nhu cầu CN01 trên thực tế. Người học điền tiêu chí bên trái và chọn mức ưu tiên bên phải, đồng thời quan sát biểu đồ radar 5 trục cập nhật trực tiếp tỷ trọng ở phía trên. Ngoài ra, nhóm bố trí thanh nạp nhanh 14 kịch bản KB01–KB14 để tiện kiểm chứng, cùng ô chọn Mục tiêu học tập giúp gợi ý nhanh bộ mức ưu tiên khởi đầu.”
 
 **Hình/bảng minh họa:** Hình 4.1 (`hinh-ui-01-cn01-nhap-nhu-cau.png`).
 
@@ -491,11 +491,11 @@
 
 - **Phễu lọc KB01:** Kho `16` → Hợp lệ `5` → Top-3 (`GS-G01 0,938`, `GS-G10 0,745`, `GS-T06 0,625`).
 - **Thanh xếp chồng $C_i$:** HTML/CSS thuần tách 4 đoạn (`0,25 / 0,25 / 0,19 / 0,25`), gắn nhãn *Thực tế (ước tính \*)* / *Dữ liệu đối chứng*.
-- **Lưu ý đo:** `651,5 ms` ở góc màn hình gồm `650 ms` chờ hiệu ứng chuyển cảnh `App.jsx`.
+- **Lưu ý đo:** `665,1 ms` ở góc màn hình gồm `650 ms` chờ hiệu ứng chuyển cảnh `App.jsx`.
 
 **Lời thoại**
 
-“Khi nhấn tìm gia sư ở KB01, màn hình kết quả Hình 4.2 hiện Top-3 khớp kỳ vọng: GS-G01 đứng đầu với 0,938 điểm. Mỗi thẻ gia sư đều có thanh xếp chồng chia nhỏ phần đóng góp của từng tiêu chí để người học biết vì sao gia sư được xếp ở hạng đó. Con số 651,5 ms ở góc trên lúc mới chuyển trang đã cộng sẵn 650 ms chờ hiệu ứng giao diện trong App.jsx.”
+“Khi nhấn tìm gia sư ở KB01, màn hình kết quả Hình 4.2 hiện Top-3 khớp kỳ vọng: GS-G01 đứng đầu với 0,938 điểm. Mỗi thẻ gia sư đều có thanh xếp chồng chia nhỏ phần đóng góp của từng tiêu chí để người học biết vì sao gia sư được xếp ở hạng đó. Con số 665,1 ms ở góc trên lúc mới chuyển trang đã cộng sẵn 650 ms chờ hiệu ứng giao diện trong App.jsx.”
 
 **Hình/bảng minh họa:** Hình 4.2 (`hinh-ui-02-cn02-ket-qua-kb01.png`).
 

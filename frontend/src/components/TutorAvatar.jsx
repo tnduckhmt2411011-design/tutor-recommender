@@ -48,9 +48,9 @@ export default function TutorAvatar({ tutorId = '', fullName = '', size = 52, cl
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
-        background: 'var(--surface-muted)',
-        border: '1px solid var(--border-subtle)',
-        boxShadow: '0 2px 8px -2px rgba(0, 0, 0, 0.28)',
+        background: 'var(--raised)',
+        border: '1px solid var(--border)',
+        boxShadow: 'var(--shadow-1)',
       }}
       title={`${fullName || `Gia sư ${tutorId}`} (Ảnh minh họa hồ sơ)`}
     >

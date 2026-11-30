@@ -33,7 +33,7 @@ Không demo phần quản trị, đăng nhập hay thanh toán vì đồ án kh�
 
 ### Bước 1 — Nạp kịch bản KB01 (0:00–0:40)
 
-**Thao tác:** tại thanh “Kịch bản thực nghiệm (Bảng 5.3 · KB01 - KB14)” ở phía trên màn hình, lưu ý ô `Tự động chuyển kết quả` mặc định đang tích sẵn; có thể đọc trực tiếp biểu mẫu khởi tạo mặc định (hoặc bỏ tích ô này rồi bấm **KB01** để xem lại thông số: môn Toán, hình thức Trực tiếp, khu vực Bình Thạnh, ngân sách 200.000 đồng/giờ, cả năm mức ưu tiên ở Trung bình) rồi bấm **Tìm gia sư phù hợp →**.
+**Thao tác:** tại thanh “Kịch bản thực nghiệm” (KB01–KB14) ở phía trên màn hình, lưu ý ô `Tự động chuyển kết quả` mặc định đang tích sẵn; có thể đọc trực tiếp biểu mẫu khởi tạo mặc định (hoặc bỏ tích ô này rồi bấm **KB01** để xem lại thông số: môn Toán, hình thức Trực tiếp, khu vực Bình Thạnh, ngân sách 200.000 đồng/giờ, cả năm mức ưu tiên ở Trung bình) rồi bấm **Tìm gia sư phù hợp →**.
 
 **Nói:** “Đây là kịch bản KB01, một trong 14 kịch bản nhóm dùng để đánh giá. Nhu cầu được nạp sẵn để buổi demo không phụ thuộc vào việc gõ tay.”
 
@@ -110,7 +110,7 @@ Kỳ vọng Top-3 được ghi trước khi chạy và lưu trong `scenarios.jso
 Đây là giải pháp tạm để không loại oan hồ sơ mới. Giao diện hiện ghi chú “chưa có đánh giá”, và ngưỡng dữ liệu tối thiểu vẫn loại các hồ sơ thiếu quá nhiều tiêu chí. Cách xử lý tốt hơn là thu thập đánh giá thật, thuộc hướng phát triển.
 
 **5. Con số 3,54 ms nghĩa là gì?**
-Là thời gian xử lý nội tại của endpoint khi gọi bằng `TestClient` trên máy cục bộ, không phải độ trễ end-to-end qua mạng. Chip 651,5 ms trên ảnh Hình 4.2 đã bao gồm khoảng dừng 650 ms dành cho hiệu ứng chuyển trang trong `App.jsx` khi chuyển từ màn hình tìm kiếm sang kết quả, nên không dùng để so sánh trực tiếp với hiệu năng API.
+Là thời gian xử lý nội tại của endpoint khi gọi bằng `TestClient` trên máy cục bộ, không phải độ trễ end-to-end qua mạng. Chip 665,1 ms trên ảnh Hình 4.2 đã bao gồm khoảng dừng 650 ms dành cho hiệu ứng chuyển trang trong `App.jsx` khi chuyển từ màn hình tìm kiếm sang kết quả, nên không dùng để so sánh trực tiếp với hiệu năng API.
 
 **6. Đồ án khác gì GS360?**
 GS360 là một nền tảng gia sư đầy đủ (đăng ký, đặt lịch, thanh toán, đánh giá). Đồ án chỉ làm bộ máy khuyến nghị và đối chiếu phạm vi chức năng; không kế thừa mã nguồn hay khung tính năng của GS360.
