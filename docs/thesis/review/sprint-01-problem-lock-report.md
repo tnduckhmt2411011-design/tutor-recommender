@@ -4,7 +4,7 @@
 # Báo cáo khóa thiết kế bài toán và công thức chấm điểm (Sprint 1 — US-05)
 
 - **Đề tài:** Hệ thống khuyến nghị gia sư dựa trên mức độ phù hợp đa tiêu chí
-- **Giảng viên hướng dẫn:** TS. Lê Anh Nhã Uyên
+- **Giảng viên hướng dẫn:** ThS. Lê Anh Nhã Uyên
 - **Nhóm sinh viên thực hiện:** Cao Khánh Ngọc (KHMT2411025 — PO), Trần Nguyễn Đức (KHMT2411011 — SM/Dev), Lê Thị Bích Chuyền (KHMT2411037 — SM/Dev)
 - **Phạm vi khóa thiết kế:** Mục 1.4, Mục 1.5 và Chương 3 (Mục 3.1–3.6) trong đề cương đồ án
 
@@ -97,7 +97,7 @@ Sau bước lọc điều kiện bắt buộc và trước bước tính điểm
 
 ## 6. Biên bản và minh chứng trao đổi với Giảng viên hướng dẫn
 
-- **Giảng viên hướng dẫn:** TS. Lê Anh Nhã Uyên
+- **Giảng viên hướng dẫn:** ThS. Lê Anh Nhã Uyên
 - **Ngày báo cáo & thống nhất khóa thiết kế:** `2026-11-01` *(theo Đức báo)*
 - **Kênh trao đổi:** Tin nhắn Zalo *(theo Đức báo)*
 - **Nội dung đã được xác nhận *(theo Đức báo)*:**

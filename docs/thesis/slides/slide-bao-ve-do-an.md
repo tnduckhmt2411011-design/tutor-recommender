@@ -23,12 +23,12 @@
 - **Đơn vị:** Trường Đại học Kỹ thuật - Công nghệ Cần Thơ — Khoa Công nghệ Thông tin.
 - **Học phần:** Báo cáo Đồ án Khoa học máy tính 1.
 - **Đề tài:** HỆ THỐNG KHUYẾN NGHỊ GIA SƯ DỰA TRÊN PHƯƠNG PHÁP CONTENT-BASE FILTERING.
-- **GVHD:** TS. Lê Anh Nhã Uyên.
+- **GVHD:** ThS. Lê Anh Nhã Uyên.
 - **Nhóm thực hiện:** Lê Thị Bích Chuyền (`KHMT2411037`), Trần Nguyễn Đức (`KHMT2411011`), Cao Khánh Ngọc (`KHMT2411025`) — Lớp KHMT 2024 (Cần Thơ, 22 tháng 11 năm 2026).
 
 **Lời thoại**
 
-“Kính thưa quý thầy cô trong Hội đồng. Nhóm em gồm ba thành viên đến từ lớp Khoa học máy tính 2024, hôm nay xin trình bày đồ án Khoa học máy tính 1 với đề tài *Hệ thống khuyến nghị gia sư dựa trên phương pháp Content-Base Filtering*, dưới sự hướng dẫn của cô TS. Lê Anh Nhã Uyên. Em là Cao Khánh Ngọc, xin đại diện nhóm bắt đầu phần trình bày.”
+“Kính thưa quý thầy cô trong Hội đồng. Nhóm em gồm ba thành viên đến từ lớp Khoa học máy tính 2024, hôm nay xin trình bày đồ án Khoa học máy tính 1 với đề tài *Hệ thống khuyến nghị gia sư dựa trên phương pháp Content-Base Filtering*, dưới sự hướng dẫn của cô ThS. Lê Anh Nhã Uyên. Em là Cao Khánh Ngọc, xin đại diện nhóm bắt đầu phần trình bày.”
 
 **Hình/bảng minh họa:** Logo CTUT (`logo_ctut.png`) và ảnh minh họa Editorial/Bauhaus bên phải (`cover_right_illustration.png`).
 
@@ -693,7 +693,7 @@
 
 **Trên slide**
 
-- **Lời cảm ơn:** Trân trọng cảm ơn **TS. Lê Anh Nhã Uyên** và **Quý thầy cô Hội đồng**.
+- **Lời cảm ơn:** Trân trọng cảm ơn **ThS. Lê Anh Nhã Uyên** và **Quý thầy cô Hội đồng**.
 - **Đề tài:** *HỆ THỐNG KHUYẾN NGHỊ GIA SƯ DỰA TRÊN PHƯƠNG PHÁP CONTENT-BASE FILTERING*.
 - **Liên kết:** Vercel (`tutor-recommender.vercel.app`) · Render Swagger (`/docs`) · GitHub (`tnduckhmt2411011-design/tutor-recommender`).
 

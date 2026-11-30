@@ -5,7 +5,7 @@
 
 - **Đề tài:** Hệ thống khuyến nghị gia sư dựa trên mức độ phù hợp đa tiêu chí
 - **Học phần:** Đồ án Khoa học máy tính 1 — Khoa Công nghệ thông tin, Trường Đại học Kỹ thuật Công nghệ Cần Thơ
-- **Giảng viên hướng dẫn:** TS. Lê Anh Nhã Uyên
+- **Giảng viên hướng dẫn:** ThS. Lê Anh Nhã Uyên
 - **Nhóm thực hiện:**
   - Cao Khánh Ngọc (`KHMT2411025` — Nhóm trưởng, Product Owner)
   - Trần Nguyễn Đức (`KHMT2411011` — Scrum Master các Sprint 1, 3, 5)
@@ -213,7 +213,7 @@ Ba story Could Have (chuyển sang SQLite, lưu lịch sử tìm kiếm, xuất 
 
 ## 7. Biên bản ghi nhận ý kiến phản hồi của Giảng viên hướng dẫn
 
-- **Giảng viên hướng dẫn:** TS. Lê Anh Nhã Uyên
+- **Giảng viên hướng dẫn:** ThS. Lê Anh Nhã Uyên
 - **Ngày báo cáo tiến độ giữa kỳ:** *[Chờ nhóm điền]*
 - **Kênh trao đổi:** *[Tin nhắn Zalo / Email / Gặp trực tiếp — chờ nhóm điền]*
 - **Ý kiến nhận xét và chỉ đạo của Giảng viên hướng dẫn:**
