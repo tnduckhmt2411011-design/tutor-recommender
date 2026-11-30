@@ -626,7 +626,7 @@ def verify_extra_report_claims(repo_root: Path) -> list[ClaimRow]:
         )
     )
 
-    # 5. Kiểm tra Hình 4.3 (GS-G10 = 0,990 khi fee=none, district=none, exp=high, rating=high) và App.css 2.089 dòng
+    # 5. Kiểm tra Hình 4.3 (GS-G10 = 0,990 khi fee=none, district=none, exp=high, rating=high) và App.css 2.726 dòng
     kb01 = next(s for s in scenarios if s["id"] == "KB01")
     fig43_ranked, fig43_q, _ = run_sensitivity_pipeline(
         kb01,
@@ -660,11 +660,11 @@ def verify_extra_report_claims(repo_root: Path) -> list[ClaimRow]:
     claims.append(
         ClaimRow(
             "SL-CH4-APPCSS",
-            "chuong-04:213",
-            "2.089 dòng" if "2.089 dòng" in ch4_text else "khác",
+            "chuong-04:204",
+            "2.726 dòng" if "2.726 dòng" in ch4_text else "khác",
             f"{app_css_lines} dòng",
             "frontend/src/App.css",
-            "KHỚP" if ("2.089 dòng" in ch4_text and app_css_lines == 2089) else "LỆCH",
+            "KHỚP" if ("2.726 dòng" in ch4_text and app_css_lines == 2726) else "LỆCH",
         )
     )
 
@@ -761,8 +761,9 @@ def verify_extra_report_claims(repo_root: Path) -> list[ClaimRow]:
     }
     import subprocess
     pytest_exe = repo_root / "backend" / ".venv" / "Scripts" / "pytest.exe"
+    pytest_cmd = [str(pytest_exe)] if pytest_exe.exists() else [sys.executable, "-m", "pytest"]
     proc = subprocess.run(
-        [str(pytest_exe), "--collect-only", "-q"],
+        [*pytest_cmd, "--collect-only", "-q"],
         cwd=str(repo_root / "backend"),
         capture_output=True,
         text=True,
@@ -791,7 +792,7 @@ def verify_extra_report_claims(repo_root: Path) -> list[ClaimRow]:
 
     # 8. Độ bao phủ 340/351 = 97%
     cov_proc = subprocess.run(
-        [str(pytest_exe), "--cov=app", "--cov-report=term-missing", "-q"],
+        [*pytest_cmd, "--cov=app", "--cov-report=term-missing", "-q"],
         cwd=str(repo_root / "backend"),
         capture_output=True,
         text=True,
@@ -811,7 +812,7 @@ def verify_extra_report_claims(repo_root: Path) -> list[ClaimRow]:
     )
 
     unit_cov_proc = subprocess.run(
-        [str(pytest_exe), "tests/unit", "tests/test_environment.py", "--cov=app", "--cov-report=term", "-q"],
+        [*pytest_cmd, "tests/unit", "tests/test_environment.py", "--cov=app", "--cov-report=term", "-q"],
         cwd=str(repo_root / "backend"),
         capture_output=True,
         text=True,

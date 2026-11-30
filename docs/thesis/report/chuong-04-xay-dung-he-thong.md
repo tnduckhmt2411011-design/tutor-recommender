@@ -201,7 +201,7 @@ Hai vị trí tiếp theo trong mảng `results` là `GS-G10` (`total_score: 0.7
 
 ## 4.5. Xây dựng giao diện demo
 
-Phần giao diện được phát triển thành ứng dụng web một trang (SPA) bằng React 19 và Vite, định kiểu bằng CSS thuần trong `frontend/src/App.css` (2.089 dòng) và `index.css`. Thanh xếp chồng phân rã điểm đóng góp được dựng trực tiếp bằng HTML và CSS thay vì cài thêm thư viện biểu đồ ngoài. Bảng 4.5 tóm tắt các tệp giao diện theo ba chức năng CN01-CN03.
+Phần giao diện được phát triển thành ứng dụng web một trang (SPA) bằng React 19 và Vite, định kiểu bằng CSS thuần trong `frontend/src/App.css` (2.726 dòng) và `index.css`. Hệ thống màu được tổ chức theo hai chế độ Sáng/Tối với nền *Cloud Dancer* (`#F0EEE9`), khối nổi *Obsidian Ink* (`#0E1320`), điểm nhấn *Luminous Blue* (`#3B6FD9`) và *Champagne Gold*, kết hợp phông chữ tiếng Việt (`Fraunces`, `Be Vietnam Pro`, `JetBrains Mono`). Cả biểu đồ radar 5 trục lẫn thanh xếp chồng phân rã điểm đóng góp đều được dựng trực tiếp bằng SVG, HTML và CSS thay vì cài thêm thư viện biểu đồ ngoài. Bảng 4.5 tóm tắt các tệp giao diện theo ba chức năng CN01-CN03.
 
 **Bảng 4.5: Thành phần giao diện và chức năng theo CN01-CN03**
 
@@ -213,7 +213,7 @@ Phần giao diện được phát triển thành ứng dụng web một trang (S
 | `src/components/TutorCard.jsx` | Thẻ thông tin gia sư | Hiển thị ảnh đại diện, huy hiệu thứ hạng, nhãn nguồn dữ liệu (“Thực tế (ước tính *)” kèm chú giải chi tiết (tooltip) cho `public_collected`, “Dữ liệu đối chứng” cho `simulated`), các thuộc tính hồ sơ, lịch rảnh, chuỗi lý do khuyến nghị và ghi chú dữ liệu |
 | `src/components/StackedBarScore.jsx` | Thanh xếp chồng điểm đóng góp | Trực quan hóa các phân đoạn theo mức đóng góp $C_i = w_i \cdot s_i / \sum_{j \in A} w_j$; hộp thông tin chi tiết hiển thị $s_i$, $w_i$, $C_i$ và tỷ trọng phần trăm của từng tiêu chí áp dụng |
 | `src/components/TutorAvatar.jsx` | Ảnh đại diện gia sư | Hiển thị ảnh chân dung `/avatars/{tutor_id}.webp` (16 tệp ảnh WebP trong `frontend/public/avatars/`), tự động chuyển sang biểu tượng chữ cái viết tắt nếu thiếu tệp ảnh |
-| `src/components/CriteriaIcon.jsx`, `SubjectIcon.jsx`, `SkeletonLoader.jsx` | Thành phần phụ trợ | Biểu tượng trực quan cho từng tiêu chí và môn học; hiệu ứng khung chờ trong thời gian gọi API |
+| `src/components/WeightRadarViz.jsx`, `MatchGaugeRing.jsx`, `CriteriaIcon.jsx`, `SubjectIcon.jsx`, `SkeletonLoader.jsx` | Thành phần trực quan và phụ trợ | Biểu đồ radar 5 trục cập nhật trực tiếp trọng số ở CN01; vòng đo điểm tổng hợp $S(g)$ trên thẻ gia sư; biểu tượng tiêu chí, môn học và hiệu ứng khung chờ khi gọi API |
 | `src/services/api.js` | Dịch vụ giao tiếp API | Xác định địa chỉ máy chủ API theo biến môi trường `VITE_API_URL` hoặc tên miền hiện hành; chuẩn hóa dữ liệu biểu mẫu và xử lý lỗi kết nối HTTP |
 | `src/data/scenariosCatalog.js` | Danh mục kịch bản mẫu | Dữ liệu 14 kịch bản KB01-KB14 đồng bộ từ `backend/tests/scenarios/scenarios.json` phục vụ thao tác nạp nhanh trên giao diện |
 | `src/data/goalPresets.js` | Bộ mức ưu tiên mẫu theo mục tiêu học tập | Ba bộ cấu hình gợi ý sẵn 5 mức ưu tiên: “Không nêu mục tiêu” (mặc định), “Điểm cao / luyện thi chuyên - học sinh giỏi” (Kinh nghiệm và Đánh giá mức Cao), “Đủ điểm đậu / lấy lại kiến thức căn bản” (Học phí mức Cao) |
@@ -227,7 +227,7 @@ Bốn ảnh chụp dưới đây ghi lại các màn hình hoạt động thực
 
 **Hình 4.1: Màn hình nhập nhu cầu học tập (CN01)**
 
-Hình 4.1 là màn hình nhập nhu cầu (CN01) ở trạng thái khởi tạo mặc định (trùng bộ tham số kịch bản KB01: Toán, học trực tiếp ở Bình Thạnh, ngân sách 200.000 VNĐ/giờ) kèm thanh nạp nhanh `Bảng 5.3 · KB01 - KB14`. Bên phải là bảng chọn mức ưu tiên cho 5 tiêu chí, với ô “Mục tiêu học tập” ở mức mặc định “Không nêu mục tiêu” ($w_i = 2$ cho cả năm tiêu chí).
+Hình 4.1 là màn hình nhập nhu cầu (CN01) ở trạng thái khởi tạo mặc định (trùng bộ tham số kịch bản KB01: Toán, học trực tiếp ở Bình Thạnh, ngân sách 200.000 VNĐ/giờ) kèm thanh nạp nhanh 14 kịch bản thực nghiệm KB01-KB14 và biểu đồ radar 5 trục cập nhật trực tiếp tỷ trọng từng tiêu chí. Bên phải là bảng chọn mức ưu tiên cho 5 tiêu chí, với ô “Mục tiêu học tập” ở mức mặc định “Không nêu mục tiêu” ($w_i = 2$ cho cả năm tiêu chí).
 
 ![Hình 4.2: Màn hình kết quả gợi ý Top-3 kịch bản KB01 (CN02)](../figures/hinh-ui-02-cn02-ket-qua-kb01.png)
 
