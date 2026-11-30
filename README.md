@@ -3,7 +3,7 @@
 Repository mã nguồn và tài liệu của đồ án Khoa học máy tính 1 (CTUT) về hệ thống gợi ý gia sư đa tiêu chí.
 
 > **Đề tài đã đăng ký:** "Hệ thống khuyến nghị gia sư dựa trên phương pháp Content-Base Filtering"  
-> **Phạm vi hệ thống:** Đây là hệ thống gợi ý chuyên sâu (Recommendation Engine) kèm giao diện tương tác demo trên bộ dữ liệu mẫu nhỏ (16 hồ sơ), không phải nền tảng kết nối gia sư đầy đủ; hệ thống chưa có dữ liệu đánh giá từ người học thực tế và đã tích hợp phần mở rộng Phương án 1 theo góp ý của Giảng viên hướng dẫn (TS. Lê Anh Nhã Uyên) ở Mục 6.1.2.
+> **Phạm vi hệ thống:** Đây là hệ thống gợi ý chuyên sâu (Recommendation Engine) kèm giao diện tương tác demo trên bộ dữ liệu mẫu nhỏ (16 hồ sơ), không phải nền tảng kết nối gia sư đầy đủ; hệ thống chưa có dữ liệu đánh giá từ người học thực tế và đã tích hợp phần mở rộng Phương án 1 theo góp ý của Giảng viên hướng dẫn (ThS. Lê Anh Nhã Uyên) ở Mục 6.1.2.
 
 ---
 

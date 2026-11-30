@@ -42,7 +42,7 @@
 > **HỆ THỐNG KHUYẾN NGHỊ GIA SƯ**
 > **DỰA TRÊN PHƯƠNG PHÁP CONTENT-BASE FILTERING**
 
-> **GVHD:** TS. Lê Anh Nhã Uyên
+> **GVHD:** ThS. Lê Anh Nhã Uyên
 >
 > **Sinh viên thực hiện:**
 > Lê Thị Bích Chuyền - KHMT2411037
@@ -61,7 +61,7 @@
 >
 > **Học kỳ:** Học kỳ 1, năm học 2026-2027
 > **Lớp:** Khoa học máy tính 2024
-> **GVHD:** TS. Lê Anh Nhã Uyên
+> **GVHD:** ThS. Lê Anh Nhã Uyên
 >
 > **Sinh viên thực hiện:**
 > Lê Thị Bích Chuyền - KHMT2411037
@@ -72,7 +72,7 @@
 
 ## 4. Lời cảm ơn
 
-Chúng em xin gửi lời cảm ơn đến TS. Lê Anh Nhã Uyên, giảng viên hướng dẫn đồ án Khoa học máy tính 1. Cô đã tận tình định hướng cho chúng em trong suốt quá trình làm đề tài. Nhờ các buổi trao đổi với cô, chúng em xác định được phạm vi đề tài là một bộ máy khuyến nghị có thể giải thích được. Cô cũng yêu cầu chúng em kiểm chứng bằng số liệu thực nghiệm thay vì mô tả cảm tính. Những góp ý của cô về cách đặt tiêu chí, kiểm thử ca biên và trình bày kết quả được thể hiện trong Chương 3 và Chương 5.
+Chúng em xin gửi lời cảm ơn đến ThS. Lê Anh Nhã Uyên, giảng viên hướng dẫn đồ án Khoa học máy tính 1. Cô đã tận tình định hướng cho chúng em trong suốt quá trình làm đề tài. Nhờ các buổi trao đổi với cô, chúng em xác định được phạm vi đề tài là một bộ máy khuyến nghị có thể giải thích được. Cô cũng yêu cầu chúng em kiểm chứng bằng số liệu thực nghiệm thay vì mô tả cảm tính. Những góp ý của cô về cách đặt tiêu chí, kiểm thử ca biên và trình bày kết quả được thể hiện trong Chương 3 và Chương 5.
 
 Chúng em cũng xin cảm ơn quý thầy cô Khoa Công nghệ Thông tin, Trường Đại học Kỹ thuật - Công nghệ Cần Thơ đã tạo điều kiện về tài liệu và môi trường học tập. Cảm ơn gia đình, bạn bè đã động viên, và cảm ơn các thành viên trong nhóm đã phối hợp để hoàn thành các hạng mục đúng tiến độ.
 

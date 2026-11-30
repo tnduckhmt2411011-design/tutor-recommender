@@ -1,6 +1,6 @@
 # Cẩm nang Triển khai Hệ thống Lên Cloud (Vercel + Render)
 
-Tài liệu này hướng dẫn chi tiết từng bước đưa hệ thống **Khuyến nghị Gia sư Đa tiêu chí (Tutor Recommender)** lên môi trường Cloud công cộng để phục vụ chấm điểm đồ án, gửi link cho GVHD (TS. Lê Anh Nhã Uyên) và trình chiếu demo bảo vệ.
+Tài liệu này hướng dẫn chi tiết từng bước đưa hệ thống **Khuyến nghị Gia sư Đa tiêu chí (Tutor Recommender)** lên môi trường Cloud công cộng để phục vụ chấm điểm đồ án, gửi link cho GVHD (ThS. Lê Anh Nhã Uyên) và trình chiếu demo bảo vệ.
 
 Toàn bộ quá trình sử dụng các gói **Free Tier trọn đời ($0)** của Render và Vercel.
 

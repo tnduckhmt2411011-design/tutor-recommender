@@ -13,7 +13,7 @@
 
 ### 6.1.2. Kết quả mở rộng: Gợi ý mức ưu tiên theo mục tiêu học tập
 
-Trong lúc làm đồ án, giảng viên hướng dẫn (TS. Lê Anh Nhã Uyên) góp ý nên mở rộng mô hình nhu cầu theo bộ ba *(Môn học, Cấp lớp, Mục tiêu học tập)* thay vì chỉ chọn tên môn học. Hai phương án mở rộng đã được khảo sát và Phương án 1 được cài đặt ngay:
+Trong lúc làm đồ án, giảng viên hướng dẫn (ThS. Lê Anh Nhã Uyên) góp ý nên mở rộng mô hình nhu cầu theo bộ ba *(Môn học, Cấp lớp, Mục tiêu học tập)* thay vì chỉ chọn tên môn học. Hai phương án mở rộng đã được khảo sát và Phương án 1 được cài đặt ngay:
 
 - **Phương án 1 (PA1 - Ánh xạ mục tiêu học tập sang bộ mức ưu tiên khởi tạo - đã cài đặt).** Ở màn hình nhập nhu cầu (Hình 4.1), hệ thống bổ sung ô “Mục tiêu học tập (gợi ý mức ưu tiên)”. Ô này có ba lựa chọn mẫu (*preset*):
   1. *Không nêu mục tiêu:* giữ cả năm tiêu chí ở mức Trung bình ($w_i = 2$).
@@ -67,7 +67,7 @@ Bảng 6.1 ghi lại công việc phụ trách và mức độ hoàn thành củ
 | STT | Thành viên | Mã sinh viên | Công việc phụ trách | Quỹ giờ | Mức độ hoàn thành |
 |:---:|:---|:---:|:---|---:|:---:|
 | 1 | **Lê Thị Bích Chuyền** | KHMT2411037 | **Scrum Master các Sprint 2, 4, 6 kiêm Developer:** Điều phối quy trình Scrum ở các Sprint chẵn; phát triển giao diện React (Vite), tích hợp API và kiểm thử trải nghiệm người dùng; tham gia thiết kế dữ liệu và biên soạn báo cáo. | 100 giờ | Hoàn thành |
-| 2 | **Trần Nguyễn Đức** | KHMT2411011 | **Scrum Master các Sprint 1, 3, 5 kiêm Developer:** Điều phối quy trình Scrum ở các Sprint lẻ, trao đổi chuyên môn với GVHD (TS. Lê Anh Nhã Uyên) và quản lý nhánh mã nguồn trên GitHub; phát triển lõi tính điểm backend FastAPI, thuật toán xếp hạng, bộ kiểm thử tự động và tham gia biên soạn báo cáo. | 100 giờ | Hoàn thành |
+| 2 | **Trần Nguyễn Đức** | KHMT2411011 | **Scrum Master các Sprint 1, 3, 5 kiêm Developer:** Điều phối quy trình Scrum ở các Sprint lẻ, trao đổi chuyên môn với GVHD (ThS. Lê Anh Nhã Uyên) và quản lý nhánh mã nguồn trên GitHub; phát triển lõi tính điểm backend FastAPI, thuật toán xếp hạng, bộ kiểm thử tự động và tham gia biên soạn báo cáo. | 100 giờ | Hoàn thành |
 | 3 | **Cao Khánh Ngọc** | KHMT2411025 | **Product Owner kiêm Developer:** Phụ trách yêu cầu nghiệp vụ, quản lý Product Backlog và nghiệm thu sản phẩm theo tiêu chí hoàn thành; tham gia thiết kế dữ liệu, kiểm thử kịch bản và biên soạn báo cáo. | 100 giờ | Hoàn thành |
 | | **Tổng cộng** | | **6 Sprint (3 thành viên × 100 giờ theo định mức Bảng 1.2)** | **300 giờ** | **Hoàn thành 100%** |
 
