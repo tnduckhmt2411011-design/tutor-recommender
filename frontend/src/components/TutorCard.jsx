@@ -1,9 +1,12 @@
 import { useState } from 'react'
+import { motion } from 'motion/react'
 import StackedBarScore from './StackedBarScore'
 import TutorAvatar from './TutorAvatar'
 import SubjectIcon from './SubjectIcon'
 import CriteriaIcon from './CriteriaIcon'
 import MatchGaugeRing from './MatchGaugeRing'
+import { SpotlightTiltCard } from '../motion/primitives'
+import { MOTION_SPRINGS } from '../motion/springs'
 import {
   formatCurrencyVnd,
   formatTeachingMode,
@@ -51,10 +54,24 @@ function TutorCard({ item, priorities }) {
   const isRealData = profile?.data_source === 'public_collected'
   const isRankOne = item.rank === 1
 
+  const CardShell = isRankOne ? SpotlightTiltCard : motion.article
+  const cardMotionProps = isRankOne
+    ? {
+        as: 'article',
+        spotlightColor: 'rgba(229, 182, 92, 0.16)',
+        secondaryColor: 'rgba(130, 168, 255, 0.14)',
+        maxTilt: 2.8,
+      }
+    : {
+        whileHover: { y: -2 },
+        transition: MOTION_SPRINGS.snappy,
+      }
+
   return (
-    <article
+    <CardShell
       className={`tutor-card ${isRankOne ? 'rank-1-hero' : ''}`}
       aria-label={`Hạng ${item.rank} - ${item.tutor_id}`}
+      {...cardMotionProps}
     >
       <div className="tutor-card-header">
         <div className="tutor-rank-group">
@@ -72,12 +89,16 @@ function TutorCard({ item, priorities }) {
               </h3>
               <code className="tutor-id-code">{item.tutor_id}</code>
               {isRankOne && (
-                <span className="hero-best-badge">
+                <motion.span
+                  layoutId="rank-one-crown"
+                  className="hero-best-badge"
+                  transition={MOTION_SPRINGS.snappy}
+                >
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                   </svg>
                   Khuyến nghị tốt nhất
-                </span>
+                </motion.span>
               )}
               {profile && (() => {
                 const badgeText = isRealData ? 'Thực tế (ước tính *)' : 'Dữ liệu đối chứng'
@@ -115,8 +136,10 @@ function TutorCard({ item, priorities }) {
       </div>
 
       <div className="tutor-attributes-grid">
-        <div
+        <motion.div
           className={`attr-item ${activeCriterion === 'fee' ? 'attr-highlighted' : ''}`}
+          animate={{ y: activeCriterion === 'fee' ? -1.5 : 0 }}
+          transition={MOTION_SPRINGS.snappy}
           onMouseEnter={() => setActiveCriterion('fee')}
           onMouseLeave={() => setActiveCriterion(null)}
         >
@@ -125,9 +148,11 @@ function TutorCard({ item, priorities }) {
             Học phí
           </span>
           <strong className="attr-value">{feeText}</strong>
-        </div>
-        <div
+        </motion.div>
+        <motion.div
           className={`attr-item ${activeCriterion === 'experience' ? 'attr-highlighted' : ''}`}
+          animate={{ y: activeCriterion === 'experience' ? -1.5 : 0 }}
+          transition={MOTION_SPRINGS.snappy}
           onMouseEnter={() => setActiveCriterion('experience')}
           onMouseLeave={() => setActiveCriterion(null)}
         >
@@ -136,9 +161,11 @@ function TutorCard({ item, priorities }) {
             Kinh nghiệm
           </span>
           <strong className="attr-value">{experienceText}</strong>
-        </div>
-        <div
+        </motion.div>
+        <motion.div
           className={`attr-item ${activeCriterion === 'rating' ? 'attr-highlighted' : ''}`}
+          animate={{ y: activeCriterion === 'rating' ? -1.5 : 0 }}
+          transition={MOTION_SPRINGS.snappy}
           onMouseEnter={() => setActiveCriterion('rating')}
           onMouseLeave={() => setActiveCriterion(null)}
         >
@@ -156,9 +183,11 @@ function TutorCard({ item, priorities }) {
             )}
             {ratingText}
           </strong>
-        </div>
-        <div
+        </motion.div>
+        <motion.div
           className={`attr-item ${activeCriterion === 'district' ? 'attr-highlighted' : ''}`}
+          animate={{ y: activeCriterion === 'district' ? -1.5 : 0 }}
+          transition={MOTION_SPRINGS.snappy}
           onMouseEnter={() => setActiveCriterion('district')}
           onMouseLeave={() => setActiveCriterion(null)}
         >
@@ -167,7 +196,7 @@ function TutorCard({ item, priorities }) {
             Khu vực dạy
           </span>
           <strong className="attr-value">{districtsText}</strong>
-        </div>
+        </motion.div>
       </div>
 
       {availabilityList.length > 0 && (
@@ -215,7 +244,7 @@ function TutorCard({ item, priorities }) {
           </div>
         )}
       </div>
-    </article>
+    </CardShell>
   )
 }
 

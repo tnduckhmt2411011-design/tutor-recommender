@@ -6,6 +6,27 @@ import SubjectIcon from '../components/SubjectIcon'
 import CriteriaIcon from '../components/CriteriaIcon'
 import SkeletonLoader from '../components/SkeletonLoader'
 import WeightRadarViz from '../components/WeightRadarViz'
+import { MagneticButton } from '../motion/primitives'
+import { MOTION_SPRINGS } from '../motion/springs'
+
+const heroCopyVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.06,
+      delayChildren: 0.04,
+    },
+  },
+}
+
+const heroItemVariants = {
+  hidden: { opacity: 0, y: 12 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: MOTION_SPRINGS.editorial,
+  },
+}
 import {
   CRITERIA_LIST,
   DAYS_OF_WEEK,
@@ -270,26 +291,31 @@ function SearchPage({
         transition={{ duration: 0.32 }}
       >
         <div className="hero-split-grid">
-          <div className="hero-copy-col">
-            <div className="hero-badge">
+          <motion.div
+            className="hero-copy-col"
+            variants={heroCopyVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            <motion.div className="hero-badge" variants={heroItemVariants}>
               <span className="hero-badge-dot" aria-hidden="true" />
               <span>Content-Based Filtering · Weighted Scoring</span>
-            </div>
+            </motion.div>
 
-            <h1 className="hero-title">
+            <motion.h1 className="hero-title" variants={heroItemVariants}>
               Tìm kiếm &amp; Khuyến nghị <em>Gia sư Lý tưởng</em>
-            </h1>
-            <p className="hero-subtitle">
+            </motion.h1>
+            <motion.p className="hero-subtitle" variants={heroItemVariants}>
               Cá nhân hóa điều kiện học tập và trọng số ưu tiên theo 5 tiêu chí: Học phí, Khu vực, Kinh nghiệm, Đánh giá và Lịch rảnh — minh bạch từng phần đóng góp vào điểm số <var>S(g)</var>.
-            </p>
+            </motion.p>
 
-            <div className="hero-stats-row">
+            <motion.div className="hero-stats-row" variants={heroItemVariants}>
               <span className="hero-stat-pill"><strong>16</strong> Hồ sơ gia sư</span>
               <span className="hero-stat-pill"><strong>14</strong> Kịch bản kiểm thử</span>
               <span className="hero-stat-pill"><strong>5</strong> Tiêu chí chuẩn hóa</span>
               <span className="hero-stat-pill highlight-pill"><strong>100%</strong> Minh bạch đóng góp</span>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
           <div className="hero-viz-col">
             <WeightRadarViz
@@ -350,6 +376,7 @@ function SearchPage({
             const isSelected = scenarioMeta?.id === sc.id
             return (
               <motion.button
+                whileHover={{ y: -1.5 }}
                 whileTap={{ scale: 0.96 }}
                 key={sc.id}
                 type="button"
@@ -358,6 +385,14 @@ function SearchPage({
                 className={`scenario-chip ${isSelected ? 'active' : ''}`}
                 onClick={() => handleSelectScenario(sc)}
               >
+                {isSelected && (
+                  <motion.span
+                    layoutId="scenario-active-ring"
+                    className="scenario-chip-ring"
+                    transition={MOTION_SPRINGS.snappy}
+                    aria-hidden="true"
+                  />
+                )}
                 <span className="sc-id">{sc.id}</span>
                 <span className="sc-subj">{sc.request.subject}</span>
               </motion.button>
@@ -570,7 +605,10 @@ function SearchPage({
                           return (
                             <td key={slotKey}>
                               <motion.button
-                                whileTap={{ scale: 0.94 }}
+                                animate={{ scale: isSelected ? [1, 1.07, 1] : 1 }}
+                                transition={{ duration: 0.2 }}
+                                whileHover={{ scale: 1.04 }}
+                                whileTap={{ scale: 0.92 }}
                                 type="button"
                                 className={`slot-button ${isSelected ? 'selected' : ''}`}
                                 onClick={() => handleToggleTimeSlot(slotKey)}
@@ -727,8 +765,7 @@ function SearchPage({
               {subject} · {learningMode === 'online' ? 'Trực tuyến' : learningMode === 'in_person' ? (preferredDistrict || 'Trực tiếp') : 'Linh hoạt'} · Top-{topK}
             </span>
           </div>
-          <motion.button
-            whileTap={!isLoading ? { scale: 0.98 } : undefined}
+          <MagneticButton
             type="submit"
             className="btn-primary btn-large"
             disabled={isLoading}
@@ -741,7 +778,7 @@ function SearchPage({
             ) : (
               <span>Tìm gia sư phù hợp →</span>
             )}
-          </motion.button>
+          </MagneticButton>
         </div>
       </form>
     </div>

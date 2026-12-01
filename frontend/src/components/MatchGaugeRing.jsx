@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import { motion } from 'motion/react'
 import { formatScoreVi } from '../data/tutorsCatalog'
+import { RollingNumber } from '../motion/primitives'
 
 export default function MatchGaugeRing({ score = 0, isRankOne = false }) {
   const gradId = useId().replace(/:/g, '')
@@ -11,9 +12,6 @@ export default function MatchGaugeRing({ score = 0, isRankOne = false }) {
   const radius = center - strokeWidth
   const circumference = 2 * Math.PI * radius
   const targetOffset = circumference * (1 - numericScore)
-
-  const scoreText = formatScoreVi(numericScore, 3)
-  const pctText = `${(numericScore * 100).toFixed(1).replace('.', ',')}%`
 
   return (
     <div className={`match-gauge ${isRankOne ? 'match-gauge-hero' : ''}`}>
@@ -52,14 +50,26 @@ export default function MatchGaugeRing({ score = 0, isRankOne = false }) {
             strokeDasharray={circumference}
             initial={{ strokeDashoffset: circumference }}
             animate={{ strokeDashoffset: targetOffset }}
-            transition={{ duration: 0.65, ease: [0.2, 0.8, 0.2, 1] }}
+            transition={{ type: 'spring', stiffness: 140, damping: 22, mass: 0.9 }}
             transform={`rotate(-90 ${center} ${center})`}
           />
         </svg>
 
         <div className="match-gauge-center">
-          <strong className="total-score-value">{scoreText}</strong>
-          <span className="total-score-percent">{pctText}</span>
+          <strong className="total-score-value">
+            <RollingNumber
+              value={numericScore}
+              initialValue={0}
+              format={(v) => formatScoreVi(v, 3)}
+            />
+          </strong>
+          <span className="total-score-percent">
+            <RollingNumber
+              value={numericScore * 100}
+              initialValue={0}
+              format={(v) => `${v.toFixed(1).replace('.', ',')}%`}
+            />
+          </span>
         </div>
       </div>
 

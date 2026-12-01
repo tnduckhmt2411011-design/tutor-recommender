@@ -1,5 +1,8 @@
+import { useState } from 'react'
 import { motion } from 'motion/react'
 import { CRITERIA_META, PRIORITY_WEIGHT_MAP } from '../data/tutorsCatalog'
+import { RollingNumber, SpotlightTiltCard } from '../motion/primitives'
+import { MOTION_SPRINGS } from '../motion/springs'
 
 const CX = 160
 const CY = 114
@@ -23,6 +26,8 @@ export default function WeightRadarViz({
   timeSlots = [],
   onSelectCriterion = null,
 }) {
+  const [hoveredKey, setHoveredKey] = useState(null)
+
   const axes = CRITERIA_META.map((meta, idx) => {
     const isInactive =
       (meta.key === 'district' && (isOnlineMode || !String(preferredDistrict).trim())) ||
@@ -59,14 +64,18 @@ export default function WeightRadarViz({
   const polygonPoints = axes.map((ax) => `${ax.pt.x.toFixed(1)},${ax.pt.y.toFixed(1)}`).join(' ')
 
   return (
-    <div className="radar-obsidian-card" aria-label="Biểu đồ trực quan phân bổ trọng số 5 tiêu chí">
+    <SpotlightTiltCard
+      className="radar-obsidian-card"
+      maxTilt={3.0}
+      aria-label="Biểu đồ trực quan phân bổ trọng số 5 tiêu chí"
+    >
       <div className="radar-card-head">
         <div className="radar-title-block">
           <span className="radar-eyebrow">VÉC-TƠ TRỌNG SỐ TRỰC TIẾP</span>
           <span className="radar-subtitle">Co giãn theo từng nấc ưu tiên</span>
         </div>
         <span className={`radar-sum-badge ${totalWeight === 0 ? 'is-zero' : ''}`}>
-          ∑wᵢ = {totalWeight}
+          ∑wᵢ = <RollingNumber value={totalWeight} format={(v) => String(Math.round(v))} />
         </span>
       </div>
 
@@ -107,7 +116,7 @@ export default function WeightRadarViz({
               y1={CY}
               x2={ax.outer.x.toFixed(1)}
               y2={ax.outer.y.toFixed(1)}
-              className="radar-spoke"
+              className={`radar-spoke ${hoveredKey === ax.key ? 'is-focused' : ''}`}
             />
           ))}
 
@@ -115,44 +124,69 @@ export default function WeightRadarViz({
           <motion.polygon
             points={polygonPoints}
             animate={{ points: polygonPoints }}
-            transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+            transition={MOTION_SPRINGS.liquid}
             fill="url(#radarPolyFill)"
             className="radar-value-poly"
           />
 
           {/* 5 Vertex Dots + Axis Labels */}
-          {axes.map((ax) => (
-            <g key={`vertex-${ax.key}`}>
-              <motion.circle
-                cx={ax.pt.x}
-                cy={ax.pt.y}
-                r={ax.isInactive ? 2.5 : ax.rawWeight === 3 ? 5 : 4}
-                animate={{
-                  cx: ax.pt.x,
-                  cy: ax.pt.y,
-                  r: ax.isInactive ? 2.5 : ax.rawWeight === 3 ? 5 : 4,
-                }}
-                transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-                className={`radar-vertex ${
-                  ax.isInactive
-                    ? 'is-inactive'
-                    : ax.rawWeight === 3
-                      ? 'is-high'
-                      : ax.rawWeight === 0
-                        ? 'is-zero'
-                        : 'is-active'
-                }`}
-              />
-              <text
-                x={ax.lx.toFixed(1)}
-                y={ax.ly.toFixed(1)}
-                textAnchor={ax.anchor}
-                className={`radar-axis-label ${ax.isInactive ? 'is-inactive' : ax.rawWeight === 3 ? 'is-high' : ''}`}
-              >
-                {ax.shortLabel}
-              </text>
-            </g>
-          ))}
+          {axes.map((ax) => {
+            const isFocused = hoveredKey === ax.key
+            const baseR = ax.isInactive ? 2.5 : ax.rawWeight === 3 ? 5 : 4
+            const targetR = isFocused ? baseR + 1.5 : baseR
+            return (
+              <g key={`vertex-${ax.key}`}>
+                {!ax.isInactive && ax.rawWeight === 3 && (
+                  <motion.circle
+                    className="radar-vertex-pulse"
+                    cx={ax.pt.x}
+                    cy={ax.pt.y}
+                    initial={{ r: 5, opacity: 0.7 }}
+                    animate={{
+                      cx: ax.pt.x,
+                      cy: ax.pt.y,
+                      r: [5, 11.5],
+                      opacity: [0.65, 0],
+                    }}
+                    transition={{
+                      r: { repeat: Infinity, duration: 2.2, ease: 'easeOut' },
+                      opacity: { repeat: Infinity, duration: 2.2, ease: 'easeOut' },
+                      cx: MOTION_SPRINGS.liquid,
+                      cy: MOTION_SPRINGS.liquid,
+                    }}
+                  />
+                )}
+                <motion.circle
+                  cx={ax.pt.x}
+                  cy={ax.pt.y}
+                  r={baseR}
+                  animate={{
+                    cx: ax.pt.x,
+                    cy: ax.pt.y,
+                    r: targetR,
+                  }}
+                  transition={MOTION_SPRINGS.liquid}
+                  className={`radar-vertex ${
+                    ax.isInactive
+                      ? 'is-inactive'
+                      : ax.rawWeight === 3
+                        ? 'is-high'
+                        : ax.rawWeight === 0
+                          ? 'is-zero'
+                          : 'is-active'
+                  }`}
+                />
+                <text
+                  x={ax.lx.toFixed(1)}
+                  y={ax.ly.toFixed(1)}
+                  textAnchor={ax.anchor}
+                  className={`radar-axis-label ${ax.isInactive ? 'is-inactive' : ax.rawWeight === 3 ? 'is-high' : ''} ${isFocused ? 'is-focused' : ''}`}
+                >
+                  {ax.shortLabel}
+                </text>
+              </g>
+            )
+          })}
         </svg>
       </div>
 
@@ -160,22 +194,28 @@ export default function WeightRadarViz({
         {axes.map((ax) => {
           const share = totalWeight > 0 ? Math.round((ax.rawWeight / totalWeight) * 100) : 0
           return (
-            <button
+            <motion.button
               key={ax.key}
               type="button"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.96 }}
               className={`radar-share-pill ${ax.isInactive ? 'is-inactive' : ''} ${ax.rawWeight === 3 ? 'is-high' : ''}`}
               onClick={() => onSelectCriterion && onSelectCriterion(ax.key)}
+              onMouseEnter={() => setHoveredKey(ax.key)}
+              onMouseLeave={() => setHoveredKey(null)}
+              onFocus={() => setHoveredKey(ax.key)}
+              onBlur={() => setHoveredKey(null)}
               title={`${ax.label}: w=${ax.rawWeight}${ax.isInactive ? ' (Không áp dụng)' : ` (${share}%)`}`}
             >
               <span className="radar-share-dot" style={{ backgroundColor: ax.color }} />
               <span className="radar-share-name">{ax.shortLabel}</span>
               <strong className="radar-share-pct">
-                {ax.isInactive ? '—' : `${share}%`}
+                {ax.isInactive ? '—' : <RollingNumber value={share} format={(v) => `${Math.round(v)}%`} />}
               </strong>
-            </button>
+            </motion.button>
           )
         })}
       </div>
-    </div>
+    </SpotlightTiltCard>
   )
 }
