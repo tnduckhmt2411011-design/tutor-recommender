@@ -132,7 +132,7 @@ Quy trình lọc và xếp hạng gia sư chạy qua bốn bước tuần tự:
 **Bảng 3.7: Ngưỡng dữ liệu tối thiểu để được xếp hạng**
 
 | Số tiêu chí ưu tiên đang áp dụng ($n$) | Ngưỡng tối thiểu phải có dữ liệu |
-|:---:|:---:|
+|---:|---:|
 | 1 | 1 |
 | 2 | 2 |
 | 3 | 2 |

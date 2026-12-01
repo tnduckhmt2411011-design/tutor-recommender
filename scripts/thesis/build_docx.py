@@ -6,6 +6,7 @@ import argparse
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -521,10 +522,10 @@ def _apply_standard_styles(doc: docx.document.Document) -> None:
         doc,
         "Caption Table",
         base_style_name="Normal",
-        size_pt=11.0,
+        size_pt=13.0,
         bold=True,
         align=WD_ALIGN_PARAGRAPH.LEFT,
-        line_spacing=1.15,
+        line_spacing=1.2,
         space_before_pt=6.0,
         space_after_pt=4.0,
         first_indent_cm=0.0,
@@ -534,10 +535,10 @@ def _apply_standard_styles(doc: docx.document.Document) -> None:
         doc,
         "Caption Figure",
         base_style_name="Normal",
-        size_pt=11.0,
+        size_pt=13.0,
         bold=True,
         align=WD_ALIGN_PARAGRAPH.CENTER,
-        line_spacing=1.15,
+        line_spacing=1.2,
         space_before_pt=6.0,
         space_after_pt=4.0,
         first_indent_cm=0.0,
@@ -550,10 +551,10 @@ def _apply_standard_styles(doc: docx.document.Document) -> None:
                 doc,
                 cap_legacy,
                 base_style_name="Normal",
-                size_pt=11.0,
+                size_pt=13.0,
                 bold=True,
                 align=WD_ALIGN_PARAGRAPH.CENTER,
-                line_spacing=1.15,
+                line_spacing=1.2,
                 space_before_pt=4.0,
                 space_after_pt=4.0,
                 first_indent_cm=0.0,
@@ -589,10 +590,10 @@ def _apply_standard_styles(doc: docx.document.Document) -> None:
             doc,
             toc_name,
             base_style_name="Normal",
-            size_pt=12.0 if lvl == 1 else (11.5 if lvl == 2 else 11.0),
+            size_pt=13.0,
             bold=(lvl == 1),
             align=WD_ALIGN_PARAGRAPH.LEFT,
-            line_spacing=1.15,
+            line_spacing=1.2,
             space_before_pt=2.0 if lvl == 1 else 1.0,
             space_after_pt=2.0 if lvl == 1 else 1.0,
             first_indent_cm=0.0,
@@ -902,23 +903,40 @@ def _split_student_rows(lines: list[str], start_idx: int) -> tuple[list[tuple[st
     return rows, pos
 
 
-def _insert_cover_pages_before_first_paragraph(
+def _render_cover_blocks(
     doc: docx.document.Document,
     anchor_p: docx.text.paragraph.Paragraph,
-    main_blocks: list[list[str]],
-    sub_blocks: list[list[str]],
+    blocks: list[list[str]],
     logo_png: Path,
-) -> None:
-    """Dựng Trang bìa chính + ngắt trang + Trang bìa phụ + ngắt section sang Phần mở đầu."""
-    # 1. Trang bìa chính: [0] Trường/Khoa -> Logo -> [1] Loại báo cáo -> [2] Đề tài -> [3] GVHD & SV -> [4] Ngày tháng
-    for idx, blk in enumerate(main_blocks):
-        if idx == 0:
+    *,
+    is_sub_cover: bool,
+) -> docx.text.paragraph.Paragraph:
+    """Dựng các khối văn bản và logo cho trang bìa chính hoặc trang bìa phụ."""
+    last_p = anchor_p
+    if is_sub_cover:
+        # Dùng dòng đệm tránh Word/WPS bỏ space_before ngay sau ngắt trang WD_BREAK.PAGE
+        p_top = anchor_p.insert_paragraph_before("")
+        p_top.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p_top.paragraph_format.first_line_indent = Cm(0)
+        p_top.paragraph_format.left_indent = Cm(-0.4)
+        p_top.paragraph_format.right_indent = Cm(0.6)
+        p_top.paragraph_format.space_before = Pt(0)
+        p_top.paragraph_format.space_after = Pt(0)
+        p_top.paragraph_format.line_spacing = Pt(66)
+        r_top = p_top.add_run("\u00a0")
+        r_top.font.name = FONT_NAME
+        r_top.font.size = Pt(1.0)
+        _strip_theme_fonts_and_set(r_top._element, FONT_NAME, size_pt=1.0)
+        last_p = p_top
+
+    for idx, blk in enumerate(blocks):
+        if idx == 0 and len(blocks) >= 5:
             for j, line in enumerate(blk):
-                _add_cover_line(
+                last_p = _add_cover_line(
                     anchor_p,
                     line,
                     size_pt=14.0,
-                    space_before=66.0 if j == 0 else 0.0,
+                    space_before=(0.0 if is_sub_cover else 66.0) if j == 0 else 0.0,
                     space_after=12.0 if j == len(blk) - 1 else 4.0,
                 )
             p_logo = anchor_p.insert_paragraph_before("")
@@ -930,100 +948,69 @@ def _insert_cover_pages_before_first_paragraph(
             p_logo.paragraph_format.space_after = Pt(12)
             if logo_png.exists():
                 p_logo.add_run().add_picture(str(logo_png), width=Cm(3.0))
-        elif idx == 1:
+            last_p = p_logo
+        elif idx == 1 and len(blocks) >= 5:
             for j, line in enumerate(blk):
-                _add_cover_line(
+                last_p = _add_cover_line(
                     anchor_p,
                     line,
                     size_pt=15.0,
                     space_after=18.0 if j == len(blk) - 1 else 4.0,
                 )
-        elif idx == 2:
+        elif idx == 2 and len(blocks) >= 5:
             for j, line in enumerate(blk):
                 sz = 14.0 if j == 0 else 15.5
-                _add_cover_line(
+                last_p = _add_cover_line(
                     anchor_p,
                     line,
                     size_pt=sz,
                     space_after=20.0 if j == len(blk) - 1 else 6.0,
                 )
-        elif idx == 3:
+        elif idx == 3 and len(blocks) >= 5:
             j = 0
             while j < len(blk):
                 line = blk[j]
                 s_strip = line.strip()
                 if s_strip == "**Sinh viên thực hiện:**":
-                    _add_cover_line(anchor_p, line, size_pt=13.0, space_after=4.0)
+                    last_p = _add_cover_line(anchor_p, line, size_pt=13.0, space_after=4.0)
                     students, next_j = _split_student_rows(blk, j + 1)
                     if students:
                         _add_cover_student_table_before(doc, anchor_p, students)
                         j = next_j
                         continue
                 if s_strip.startswith("**GVHD:"):
-                    _add_cover_line(anchor_p, line, size_pt=13.0, space_after=10.0)
+                    last_p = _add_cover_line(anchor_p, line, size_pt=13.0, space_after=10.0)
                 elif s_strip.startswith(("**LỚP:", "**Lớp:")):
-                    _add_cover_line(anchor_p, line, size_pt=13.0, space_before=10.0, space_after=36.0)
+                    last_p = _add_cover_line(
+                        anchor_p,
+                        line,
+                        size_pt=13.0,
+                        space_before=10.0,
+                        space_after=36.0,
+                    )
                 elif s_strip:
-                    _add_cover_line(anchor_p, line, size_pt=13.0, space_after=3.0)
+                    last_p = _add_cover_line(anchor_p, line, size_pt=13.0, space_after=3.0)
                 j += 1
         else:
-            for j, line in enumerate(blk):
-                p_last_main = _add_cover_line(anchor_p, line, size_pt=13.0, space_after=0.0)
-                if j == len(blk) - 1:
-                    p_last_main.add_run().add_break(WD_BREAK.PAGE)
+            for line in blk:
+                s_strip = line.strip()
+                if s_strip:
+                    last_p = _add_cover_line(anchor_p, line, size_pt=13.0, space_after=0.0)
+    return last_p
 
-    # 2. Trang bìa phụ (dùng dòng đệm line_spacing=64pt tránh Word/WPS bỏ space_before sau ngắt trang)
-    p_top = anchor_p.insert_paragraph_before("")
-    p_top.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p_top.paragraph_format.first_line_indent = Cm(0)
-    p_top.paragraph_format.left_indent = Cm(-0.4)
-    p_top.paragraph_format.right_indent = Cm(0.6)
-    p_top.paragraph_format.space_before = Pt(0)
-    p_top.paragraph_format.space_after = Pt(0)
-    p_top.paragraph_format.line_spacing = Pt(64)
-    r_top = p_top.add_run("\u00a0")
-    r_top.font.name = FONT_NAME
-    r_top.font.size = Pt(1.0)
-    _strip_theme_fonts_and_set(r_top._element, FONT_NAME, size_pt=1.0)
 
-    last_sub_p: docx.text.paragraph.Paragraph = p_top
-    for blk in sub_blocks:
-        lines = [ln for ln in blk]
-        j = 0
-        while j < len(lines):
-            s_strip = lines[j].strip()
-            if not s_strip:
-                j += 1
-                continue
-            if s_strip == "**Sinh viên thực hiện:**":
-                _add_cover_line(anchor_p, lines[j], size_pt=13.0, space_after=4.0)
-                students, next_j = _split_student_rows(lines, j + 1)
-                if students:
-                    _add_cover_student_table_before(doc, anchor_p, students)
-                    j = next_j
-                    continue
-            if j == 0:
-                last_sub_p = _add_cover_line(anchor_p, lines[j], size_pt=14.0, space_after=10.0)
-            elif j in (1, 2) and "**Môn:" not in s_strip:
-                last_sub_p = _add_cover_line(
-                    anchor_p,
-                    lines[j],
-                    size_pt=15.5,
-                    space_after=16.0 if j == 2 else 4.0,
-                )
-            elif s_strip.startswith("Cần Thơ"):
-                last_sub_p = _add_cover_line(
-                    anchor_p,
-                    lines[j],
-                    size_pt=13.0,
-                    space_before=110.0,
-                    space_after=0.0,
-                )
-            elif s_strip.startswith("**GVHD:"):
-                last_sub_p = _add_cover_line(anchor_p, lines[j], size_pt=13.0, space_after=10.0)
-            else:
-                last_sub_p = _add_cover_line(anchor_p, lines[j], size_pt=13.0, space_after=4.0)
-            j += 1
+def _insert_cover_pages_before_first_paragraph(
+    doc: docx.document.Document,
+    anchor_p: docx.text.paragraph.Paragraph,
+    main_blocks: list[list[str]],
+    sub_blocks: list[list[str]],
+    logo_png: Path,
+) -> None:
+    """Dựng Trang bìa chính + ngắt trang + Trang bìa phụ + ngắt section sang Phần mở đầu."""
+    last_main_p = _render_cover_blocks(doc, anchor_p, main_blocks, logo_png, is_sub_cover=False)
+    last_main_p.add_run().add_break(WD_BREAK.PAGE)
+
+    last_sub_p = _render_cover_blocks(doc, anchor_p, sub_blocks, logo_png, is_sub_cover=True)
 
     # Chèn ngắt Section (nextPage) sau Trang bìa phụ sang Phần mở đầu (Section 1)
     ppr = last_sub_p._p.get_or_add_pPr()
@@ -1113,7 +1100,7 @@ def _emit_dotted_toc_field(
     if not entries:
         p = anchor_p.insert_paragraph_before("")
         p.paragraph_format.first_line_indent = Cm(0)
-        _add_field_to_paragraph(p, instruction, default_text="", font_size=12.0)
+        _add_field_to_paragraph(p, instruction, default_text="", font_size=13.0)
         return
 
     for idx, (level, title, bm_name) in enumerate(entries):
@@ -1132,7 +1119,7 @@ def _emit_dotted_toc_field(
         pf.right_indent = Cm(1.3)
         pf.space_before = Pt(2.0 if level == 1 else 1.0)
         pf.space_after = Pt(2.0 if level == 1 else 1.0)
-        pf.line_spacing = 1.15
+        pf.line_spacing = 1.2
 
         pPr = p._p.get_or_add_pPr()
         for old_tabs in pPr.findall(qn("w:tabs")):
@@ -1146,7 +1133,7 @@ def _emit_dotted_toc_field(
         pPr.append(tabs)
 
         is_caption_list = title.startswith(("Bảng ", "Hình "))
-        font_pt = 11.0 if is_caption_list else (11.5 if level > 1 else 12.0)
+        font_pt = 13.0
         is_bold = level == 1 and not is_caption_list
 
         def _mk_fld_run(fld_type: str) -> None:
@@ -1316,17 +1303,11 @@ def _set_cell_border(cell: Any, side: str, sz: str, color: str = "000000") -> No
     tc_borders.append(edge)
 
 
-def _compute_smart_col_widths(tbl: Any, total_twips: int) -> list[int]:
-    """Tính độ rộng cột cân đối theo nội dung thực tế (header + phân vị P85 + token dài) trên tổng 9072 dxa."""
+def _extract_table_col_stats(tbl: Any) -> list[tuple[list[str], int]]:
+    """Trích văn bản từng ô và độ dài token dài nhất cho mỗi cột (giữ nguyên ngắt dòng <w:br/>)."""
     ncols = len(tbl.columns)
-    if ncols <= 0:
-        return []
     nrows = len(tbl.rows)
-    floors: list[int] = []
-    weights: list[float] = []
-    min_abs_col = 540 if ncols >= 8 else 580
-    pad_budget = 145 if ncols >= 8 else 190
-
+    stats: list[tuple[list[str], int]] = []
     for c_idx in range(ncols):
         cell_texts: list[str] = []
         max_tok = 2
@@ -1350,24 +1331,87 @@ def _compute_smart_col_widths(tbl: Any, total_twips: int) -> list[int]:
             for tok in re.split(r"\s+", raw):
                 if tok:
                     max_tok = max(max_tok, len(tok))
+        stats.append((cell_texts, max_tok))
+    return stats
+
+
+def _table_col_max_tokens(tbl: Any) -> list[int]:
+    """Trả về độ dài token lớn nhất trên từng cột của bảng."""
+    return [max_tok for _, max_tok in _extract_table_col_stats(tbl)]
+
+
+def _compute_smart_col_widths(tbl: Any, total_twips: int, cell_pt: float = 10.5) -> list[int]:
+    """Tính độ rộng cột cân đối theo cỡ chữ thực tế và token dài trên tổng 9072 dxa."""
+    ncols = len(tbl.columns)
+    if ncols <= 0:
+        return []
+    col_stats = _extract_table_col_stats(tbl)
+    pt_scale = cell_pt / 10.5
+    floors: list[int] = []
+    hard_floors: list[int] = []
+    weights: list[float] = []
+    min_abs_col = (
+        540
+        if ncols >= 8
+        else (
+            1200
+            if ncols <= 3
+            else (560 if (ncols == 5 and cell_pt <= 10.0) else (620 if ncols <= 6 else 580))
+        )
+    )
+    pad_budget = 145 if ncols >= 8 else 190
+    hard_default = min_abs_col if ncols <= 6 else 520
+
+    for cell_texts, max_tok in col_stats:
         if not cell_texts:
             floors.append(min_abs_col)
+            hard_floors.append(hard_default)
             weights.append(5.0)
             continue
 
         hdr_len = len(cell_texts[0])
         lengths = sorted(len(t) for t in cell_texts)
         p85_len = lengths[min(len(lengths) - 1, int(0.85 * len(lengths)))]
-        tok_cap = min(max_tok, 28)
+        is_id_col = max_tok >= 20 and p85_len <= (95 if ncols <= 3 else 135)
+        tok_cap = min(max_tok, 35 if ncols <= 3 else (32 if ncols == 5 else 28))
         eff_chars = max(hdr_len, p85_len, min(max_tok, 24), 4)
-        weights.append((float(eff_chars) ** 0.78) + 0.35 * tok_cap)
-        floors.append(max(min_abs_col, min(max_tok, 16) * 118 + pad_budget))
+        w_tok = 0.20 if (ncols <= 3 and is_id_col) else 0.40
+        weights.append((float(eff_chars) ** 0.78) + w_tok * tok_cap)
+        if max_tok <= 5:
+            fl = max(min_abs_col, min(780, round(max_tok * 138 * pt_scale) + pad_budget))
+            floors.append(fl)
+            hard_floors.append(fl)
+        elif ncols <= 3 and is_id_col:
+            fl = max(
+                min_abs_col,
+                min(int(0.43 * total_twips), round(min(max_tok, 35) * 107 * pt_scale) + pad_budget),
+            )
+            floors.append(fl)
+            hard_floors.append(fl)
+        elif ncols == 5 and cell_pt <= 10.0 and is_id_col:
+            fl = max(
+                min_abs_col,
+                min(2580, round(min(max_tok, 31) * 90 * pt_scale) + pad_budget),
+            )
+            floors.append(fl)
+            hard_floors.append(min(fl, 2520))
+        else:
+            fl = max(
+                min_abs_col,
+                round(min(max_tok, 20 if ncols <= 5 else 16) * 110 * pt_scale) + pad_budget,
+            )
+            floors.append(fl)
+            hard_floors.append(hard_default)
 
     floor_sum = sum(floors)
-    max_floor_budget = int(0.78 * total_twips)
+    max_floor_budget = int(0.86 * total_twips)
     if floor_sum > max_floor_budget and floor_sum > 0:
-        scale = max_floor_budget / floor_sum
-        floors = [max(min_abs_col if ncols <= 6 else 520, int(round(f * scale))) for f in floors]
+        fixed = sum(hard_floors)
+        flex = sum(max(0, f - hf) for f, hf in zip(floors, hard_floors))
+        avail = max(0, max_floor_budget - fixed)
+        if flex > 0:
+            scale = min(1.0, avail / flex)
+            floors = [hf + round(max(0, f - hf) * scale) for f, hf in zip(floors, hard_floors)]
 
     rem = max(0, total_twips - sum(floors))
     w_sum = sum(weights) or float(ncols)
@@ -1465,13 +1509,21 @@ def _format_all_tables(doc: docx.document.Document) -> None:
         tbl_pr.append(parse_xml(border_xml))
         tbl_pr.append(parse_xml(cell_mar_xml))
 
+        col_max_toks = _table_col_max_tokens(tbl)
+        if ncols <= 4:
+            cell_pt = 12.0
+        elif ncols == 5:
+            cell_pt = 10.0 if sum(1 for mt in col_max_toks if mt >= 26) >= 2 else 11.0
+        elif ncols <= 7:
+            cell_pt = 10.5
+        else:
+            cell_pt = 10.0
+
         grid_cols = tbl._tbl.xpath("./w:tblGrid/w:gridCol")
-        scaled_widths = _compute_smart_col_widths(tbl, PRINTABLE_WIDTH_TWIPS)
+        scaled_widths = _compute_smart_col_widths(tbl, PRINTABLE_WIDTH_TWIPS, cell_pt=cell_pt)
         if grid_cols and len(grid_cols) == len(scaled_widths):
             for col, sw in zip(grid_cols, scaled_widths):
                 col.set(qn("w:w"), str(sw))
-
-        cell_pt = 10.0 if ncols >= 6 else 10.5
         nrows = len(tbl.rows)
         first_last_row_text = (
             tbl.rows[-1].cells[0].text.strip() if nrows > 1 and len(tbl.rows[-1].cells) > 0 else ""
@@ -1569,21 +1621,29 @@ def _apply_display_equation_tabs(doc: docx.document.Document) -> None:
     eq_pat = re.compile(re.escape(EQ_NUM_MARKER_PREFIX) + r"(\(\d+\.\d+\))\]\]")
     m_ns = "http://schemas.openxmlformats.org/officeDocument/2006/math"
     paras = list(doc.paragraphs)
-
+    eq_matches: list[tuple[int, str]] = []
     for idx, p in enumerate(paras):
         txt = p.text.strip()
-        if not (m := eq_pat.fullmatch(txt)):
-            continue
-        eq_num = m.group(1)
-        if idx == 0:
-            continue
+        if idx > 0 and (m := eq_pat.fullmatch(txt)):
+            eq_matches.append((idx, m.group(1)))
+
+    eq_prev_indices = {idx - 1 for idx, _ in eq_matches}
+    for idx, eq_num in eq_matches:
+        p = paras[idx]
         prev_p = paras[idx - 1]
+        has_following_eq = (idx + 1) in eq_prev_indices
+        has_preceding_eq = (idx - 2) in eq_prev_indices
+        if idx >= 2 and not has_preceding_eq and paras[idx - 2].text.strip().endswith(":"):
+            paras[idx - 2].paragraph_format.keep_with_next = True
+
         # Chèn tab căn giữa (4536 dxa) và tab căn phải (9072 dxa) cho đoạn chứa oMathPara/oMath
         prev_p.style = doc.styles["Normal"]
         prev_p.alignment = WD_ALIGN_PARAGRAPH.LEFT
         prev_p.paragraph_format.first_line_indent = Cm(0)
-        prev_p.paragraph_format.space_before = Pt(6)
-        prev_p.paragraph_format.space_after = Pt(6)
+        prev_p.paragraph_format.space_before = Pt(4 if has_preceding_eq else 8)
+        prev_p.paragraph_format.space_after = Pt(4 if has_following_eq else 10)
+        if has_following_eq:
+            prev_p.paragraph_format.keep_with_next = True
 
         pPr = prev_p._p.get_or_add_pPr()
         for old_tabs in pPr.findall(qn("w:tabs")):
@@ -1743,7 +1803,7 @@ def _scale_images_and_style_paragraphs(doc: docx.document.Document) -> None:
                 if r.text:
                     r.text = r.text.upper()
 
-        # Caption Bảng X.Y: -> Style Caption Table (11 pt Bold, căn trái, keep_with_next=True)
+        # Caption Bảng X.Y: -> Style Caption Table (13 pt Bold, căn trái, keep_with_next=True)
         if re.match(r"^Bảng\s+[A-D0-9]+\.\d+\s*[-–:]", txt):
             p.style = doc.styles["Caption Table"]
             p.alignment = WD_ALIGN_PARAGRAPH.LEFT
@@ -1753,10 +1813,10 @@ def _scale_images_and_style_paragraphs(doc: docx.document.Document) -> None:
             p.paragraph_format.space_after = Pt(4)
             for run in p.runs:
                 run.font.bold = True
-                run.font.size = Pt(11.0)
-                _strip_theme_fonts_and_set(run._element, FONT_NAME, size_pt=11.0)
+                run.font.size = Pt(13.0)
+                _strip_theme_fonts_and_set(run._element, FONT_NAME, size_pt=13.0)
 
-        # Caption Hình X.Y: -> Style Caption Figure (11 pt Bold, căn giữa)
+        # Caption Hình X.Y: -> Style Caption Figure (13 pt Bold, căn giữa)
         elif re.match(r"^Hình\s+[A-D0-9]+\.\d+\s*[-–:]", txt):
             p.style = doc.styles["Caption Figure"]
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -1766,8 +1826,8 @@ def _scale_images_and_style_paragraphs(doc: docx.document.Document) -> None:
             p.paragraph_format.space_after = Pt(4)
             for run in p.runs:
                 run.font.bold = True
-                run.font.size = Pt(11.0)
-                _strip_theme_fonts_and_set(run._element, FONT_NAME, size_pt=11.0)
+                run.font.size = Pt(13.0)
+                _strip_theme_fonts_and_set(run._element, FONT_NAME, size_pt=13.0)
 
         # Chú thích nghiêng trong ngoặc đơn *(...)* ngay dưới bảng
         elif txt.startswith("(") and txt.endswith(")") and p.runs and all(
@@ -1849,8 +1909,85 @@ def _enable_auto_update_fields(doc: docx.document.Document) -> None:
     settings_el.append(upd)
 
 
-def _reinject_update_fields_in_docx(src_docx: Path, dst_docx: Path | None = None) -> None:
-    """Khôi phục cờ <w:updateFields w:val="true"/> trong word/settings.xml và ghi ra dst_docx."""
+def _png_dimensions(raw: bytes) -> tuple[int, int] | None:
+    """Đọc kích thước (width, height) từ phần đầu PNG IHDR nếu dữ liệu hợp lệ."""
+    if len(raw) >= 24 and raw[:8] == b"\x89PNG\r\n\x1a\n" and raw[12:16] == b"IHDR":
+        return struct.unpack(">II", raw[16:24])
+    return None
+
+
+def _should_restore_highres_png(orig_bytes: bytes, wps_bytes: bytes) -> bool:
+    """Kiểm tra có nên khôi phục tệp ảnh PNG gốc trước khi WPS Writer nén xuống 220 DPI hay không."""
+    orig_dim = _png_dimensions(orig_bytes)
+    wps_dim = _png_dimensions(wps_bytes)
+    if orig_dim is None or wps_dim is None:
+        return False
+    ow, oh = orig_dim
+    cw, ch = wps_dim
+    if ow <= 0 or oh <= 0 or cw <= 0 or ch <= 0:
+        return False
+    if abs((ow / oh) - (cw / ch)) > 0.03:
+        return False
+    return ow > cw or oh > ch
+
+
+def _extract_ordered_media_paths(zf: zipfile.ZipFile) -> list[str]:
+    """Lấy danh sách tệp `word/media/...` theo đúng thứ tự xuất hiện trong header và thân tài liệu."""
+    a_ns = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
+    r_ns = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
+    ordered: list[str] = []
+    seen: set[str] = set()
+
+    def _collect_part(xml_name: str, rels_name: str) -> None:
+        if xml_name not in zf.namelist() or rels_name not in zf.namelist():
+            return
+        rels_root = etree.fromstring(zf.read(rels_name))
+        rid_to_target = {
+            r.attrib.get("Id", ""): r.attrib.get("Target", "") for r in rels_root
+        }
+        part_root = etree.fromstring(zf.read(xml_name))
+        for blip in part_root.findall(f".//{a_ns}blip"):
+            rid = blip.attrib.get(f"{r_ns}embed", "")
+            target = rid_to_target.get(rid, "").lstrip("/")
+            if not target:
+                continue
+            media_name = target if target.startswith("word/") else f"word/{target}"
+            if media_name in zf.namelist() and media_name not in seen:
+                seen.add(media_name)
+                ordered.append(media_name)
+
+    header_parts = sorted(
+        n for n in zf.namelist() if n.startswith("word/header") and n.endswith(".xml")
+    )
+    for hp in header_parts:
+        hp_base = hp.rsplit("/", 1)[-1]
+        _collect_part(hp, f"word/_rels/{hp_base}.rels")
+    _collect_part("word/document.xml", "word/_rels/document.xml.rels")
+    return ordered
+
+
+def _snapshot_docx_media(docx_path: Path) -> tuple[dict[str, bytes], list[bytes]]:
+    """Sao lưu nguyên trạng các tệp ảnh trong `word/media/` theo tên và theo thứ tự tài liệu."""
+    by_name: dict[str, bytes] = {}
+    ordered_bytes: list[bytes] = []
+    with zipfile.ZipFile(docx_path, "r") as zf:
+        for name in zf.namelist():
+            if name.startswith("word/media/") and not name.endswith("/"):
+                by_name[name] = zf.read(name)
+        for mname in _extract_ordered_media_paths(zf):
+            if mname in by_name:
+                ordered_bytes.append(by_name[mname])
+    return by_name, ordered_bytes
+
+
+def _reinject_update_fields_in_docx(
+    src_docx: Path,
+    dst_docx: Path | None = None,
+    *,
+    orig_media: dict[str, bytes] | None = None,
+    orig_ordered_media: list[bytes] | None = None,
+) -> None:
+    """Khôi phục cờ <w:updateFields w:val="true"/> trong word/settings.xml, bảo toàn ảnh độ phân giải gốc và ghi ra dst_docx."""
     import time
 
     target = dst_docx if dst_docx is not None else src_docx
@@ -1858,6 +1995,11 @@ def _reinject_update_fields_in_docx(src_docx: Path, dst_docx: Path | None = None
     with zipfile.ZipFile(src_docx, "r") as zin, zipfile.ZipFile(
         tmp_path, "w", compression=zipfile.ZIP_DEFLATED
     ) as zout:
+        wps_idx_by_name: dict[str, int] = {}
+        if orig_ordered_media:
+            wps_ordered = _extract_ordered_media_paths(zin)
+            wps_idx_by_name = {name: i for i, name in enumerate(wps_ordered)}
+
         for item in zin.infolist():
             data = zin.read(item.filename)
             if item.filename == "word/settings.xml":
@@ -1872,6 +2014,16 @@ def _reinject_update_fields_in_docx(src_docx: Path, dst_docx: Path | None = None
                 doc_root = etree.fromstring(data)
                 _unwrap_table_omath_para_xml(doc_root)
                 data = etree.tostring(doc_root, xml_declaration=True, encoding="UTF-8", standalone="yes")
+            elif item.filename.startswith("word/media/") and not item.filename.endswith("/"):
+                cand_orig: bytes | None = None
+                if orig_ordered_media and item.filename in wps_idx_by_name:
+                    pos = wps_idx_by_name[item.filename]
+                    if pos < len(orig_ordered_media):
+                        cand_orig = orig_ordered_media[pos]
+                elif orig_media and item.filename in orig_media:
+                    cand_orig = orig_media[item.filename]
+                if cand_orig is not None and _should_restore_highres_png(cand_orig, data):
+                    data = cand_orig
             zout.writestr(item, data)
     for attempt in range(5):
         try:
@@ -1885,6 +2037,7 @@ def _reinject_update_fields_in_docx(src_docx: Path, dst_docx: Path | None = None
 
 def _try_update_fields_with_wps(docx_path: Path, export_pdf_path: Path | None = None) -> bool:
     """Cập nhật số trang TOC/PAGEREF qua WPS Writer COM trên bản sao tạm (tránh khóa tệp đích)."""
+    orig_media, orig_ordered_media = _snapshot_docx_media(docx_path)
     work_fd, work_name = tempfile.mkstemp(prefix="wps_work_", suffix=".docx")
     os.close(work_fd)
     work_docx = Path(work_name)
@@ -1909,40 +2062,38 @@ try {{
         try {{
             $st = $doc.Styles.Item($sid)
             $st.Font.Name = 'Times New Roman'
-            $st.Font.Size = 12
+            $st.Font.Size = 13
             $st.Font.Bold = $(if ($sid -eq -20) {{ 1 }} else {{ 0 }})
             $st.ParagraphFormat.RightIndent = 36.85
         }} catch {{}}
     }}
-    foreach ($toc in $doc.TablesOfContents) {{ $toc.UpdatePageNumbers() }}
-    $doc.Fields.Update() | Out-Null
-    $doc.Repaginate()
-    $doc.Fields.Update() | Out-Null
-    for ($i = 2; $i -le $doc.TablesOfContents.Count; $i++) {{
-        $r = $doc.TablesOfContents.Item($i).Range
-        $r.Font.Name = 'Times New Roman'
-        $r.Font.Size = 11
-        $r.Font.Bold = 0
-        $r.ParagraphFormat.RightIndent = 36.85
-    }}
-    $doc.Repaginate()
-    foreach ($toc in $doc.TablesOfContents) {{ $toc.UpdatePageNumbers() }}
-    if ($doc.TablesOfContents.Count -ge 1) {{
-        foreach ($p in $doc.TablesOfContents.Item(1).Range.Paragraphs) {{
-            $sname = [string]$p.Style.NameLocal
-            $isLvl1 = ($sname -match '(^|\\s)1$')
-            $p.Range.Font.Name = 'Times New Roman'
-            $p.Range.Font.Size = 12
-            $p.Range.Font.Bold = $(if ($isLvl1) {{ 1 }} else {{ 0 }})
+    $applyTocTypography = {{
+        if ($doc.TablesOfContents.Count -ge 1) {{
+            foreach ($p in $doc.TablesOfContents.Item(1).Range.Paragraphs) {{
+                $sname = [string]$p.Style.NameLocal
+                $isLvl1 = ($sname -match '(^|\\s)1$')
+                $p.Range.Font.Name = 'Times New Roman'
+                $p.Range.Font.Size = 13
+                $p.Range.Font.Bold = $(if ($isLvl1) {{ 1 }} else {{ 0 }})
+            }}
+        }}
+        for ($i = 2; $i -le $doc.TablesOfContents.Count; $i++) {{
+            $r = $doc.TablesOfContents.Item($i).Range
+            $r.Font.Name = 'Times New Roman'
+            $r.Font.Size = 13
+            $r.Font.Bold = 0
+            $r.ParagraphFormat.RightIndent = 36.85
         }}
     }}
-    for ($i = 2; $i -le $doc.TablesOfContents.Count; $i++) {{
-        $r = $doc.TablesOfContents.Item($i).Range
-        $r.Font.Name = 'Times New Roman'
-        $r.Font.Size = 11
-        $r.Font.Bold = 0
-        $r.ParagraphFormat.RightIndent = 36.85
-    }}
+    foreach ($toc in $doc.TablesOfContents) {{ $toc.UpdatePageNumbers() }}
+    $doc.Fields.Update() | Out-Null
+    & $applyTocTypography
+    $doc.Repaginate()
+    $doc.Fields.Update() | Out-Null
+    & $applyTocTypography
+    $doc.Repaginate()
+    foreach ($toc in $doc.TablesOfContents) {{ $toc.UpdatePageNumbers() }}
+    & $applyTocTypography
     $doc.Repaginate()
     $doc.Save()
     {pdf_cmd}
@@ -1971,7 +2122,12 @@ try {{
         )
         ok = proc.returncode == 0 and "WPS_COM_OK" in proc.stdout
         if ok:
-            _reinject_update_fields_in_docx(work_docx, docx_path)
+            _reinject_update_fields_in_docx(
+                work_docx,
+                docx_path,
+                orig_media=orig_media,
+                orig_ordered_media=orig_ordered_media,
+            )
         else:
             print(
                 f"[WPS COM] Thất bại (returncode={proc.returncode}): {proc.stderr.strip()}",

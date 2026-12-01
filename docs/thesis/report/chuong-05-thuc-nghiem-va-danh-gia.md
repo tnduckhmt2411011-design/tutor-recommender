@@ -22,7 +22,7 @@ Cả 200/200 bài kiểm thử đều đạt (0 lỗi, 0 bỏ qua) và chạy h�
 **Bảng 5.1: Phân bổ bộ kiểm thử tự động theo nhóm**
 
 | Nhóm kiểm thử | Thư mục mã nguồn | Số lượng kiểm thử | Kết quả thực thi | Độ bao phủ mã nguồn (`backend/app/`) |
-|:---|:---|:---:|:---:|:---:|
+|:---|:---|---:|:---:|:---:|
 | Kiểm thử đơn vị (Unit Tests) | `backend/tests/unit/`, `backend/tests/test_environment.py` | 132 | 132/132 đạt | 84% (294/351 câu lệnh khi chạy riêng) |
 | Kiểm thử kịch bản & độ nhạy | `backend/tests/scenarios/` | 27 | 27/27 đạt | 80% (280/351 câu lệnh khi chạy riêng) |
 | Kiểm thử API & ca biên tích hợp | `backend/tests/api/` | 41 | 41/41 đạt | 93% (326/351 câu lệnh; 100% tầng API) |
@@ -119,7 +119,7 @@ Bảng 5.4 gom 14 kịch bản thành năm nhóm đặc trưng để dễ nhìn 
 **Bảng 5.4: Tổng hợp kết quả đối chiếu Top-3 theo nhóm đặc trưng kịch bản**
 
 | Nhóm kịch bản thực nghiệm | Các kịch bản | Số kịch bản | Tỷ lệ khớp tập hợp & thứ tự Top-3 | Độ lệch điểm tuyệt đối lớn nhất $\max \lvert \Delta S \rvert$ | Ghi chú kỹ thuật |
-|:---|:---|:---:|:---:|:---:|:---|
+|:---|:---|---:|:---:|---:|:---|
 | Đủ $\ge 3$ ứng viên, điểm khớp hoàn toàn (đến 3 chữ số thập phân) | KB01, KB03, KB10, KB13 | 4 | 4/4 (100%) | $\le 0{,}0005$ | Khớp cả thứ tự lẫn giá trị điểm hiển thị |
 | Đủ $\ge 3$ ứng viên, có đồng điểm tuyệt đối trong Top-3 | KB02, KB12 | 2 | 2/2 (100%) | $\le 0{,}00025$ | `GS-G11` và `GS-G12` đồng điểm ($0{,}88125$ ở KB02; $0{,}63125$ ở KB12), xử lý đồng điểm theo mã `tutor_id` |
 | Môn hoặc điều kiện hiếm, chỉ có 1-2 ứng viên qua lọc | KB06, KB07, KB08, KB11, KB14 | 5 | 5/5 (100%) | $\le 0{,}00025$ | Khớp toàn bộ ứng viên qua lọc ($1/1$ hoặc $2/2$) |
@@ -157,7 +157,7 @@ Vì vậy, nhóm thực hiện giữ nguyên công thức điểm (Bảng 3.6), 
 **Bảng 5.5: Độ nhạy của Top-3 theo tham số dung sai học phí $\delta$**
 
 | $\delta$ | Số KB đổi Top-3 | KB đổi | Số KB trùng Top-3 baseline ($x/m$) |
-|:---:|:---:|:---:|:---:|
+|---:|---:|:---:|:---:|
 | 0,25 | 0 | Không có | 14/14 |
 | 0,30 | 0 | Không có | 14/14 |
 | 0,50 (baseline) | 0 | Không có | 14/14 |
@@ -170,7 +170,7 @@ Vì vậy, nhóm thực hiện giữ nguyên công thức điểm (Bảng 3.6), 
 **Bảng 5.6: Độ nhạy của Top-3 theo mốc kinh nghiệm bão hòa $E_{\max}$**
 
 | $E_{\max}$ | Số KB đổi Top-3 | KB đổi | Top-3 của KB10 | Số KB trùng Top-3 baseline ($x/m$) |
-|:---:|:---:|:---:|:---|:---:|
+|---:|---:|:---:|:---|:---:|
 | 5 | 0 | Không có | `GS-G10 > GS-G01 > GS-G09` | 14/14 |
 | 6 | 0 | Không có | `GS-G10 > GS-G01 > GS-G09` | 14/14 |
 | 8 (baseline) | 0 | Không có | `GS-G10 > GS-G01 > GS-G09` | 14/14 |
@@ -185,7 +185,7 @@ Khi thay đổi $E_{\max}$ (Bảng 5.6), chỉ có kịch bản KB10 đổi Top-
 **Bảng 5.7: Độ nhạy của Top-3 theo mức biến động ngân sách**
 
 | Mức ngân sách | Số KB áp dụng | Số KB đổi Top-3 | KB đổi | Số KB áp dụng trùng Top-3 baseline ($x/m$) |
-|:---:|:---:|:---:|:---:|:---:|
+|---:|---:|---:|:---:|:---:|
 | −20% | 11 | 0 | Không có | 11/11 |
 | −10% | 11 | 0 | Không có | 11/11 |
 | −5% | 11 | 0 | Không có | 11/11 |
@@ -205,7 +205,7 @@ Tiếp theo, bốn bộ mức ưu tiên khác nhau được lần lượt áp d�
 **Bảng 5.8: Ảnh hưởng của bốn bộ mức ưu tiên đến Top-3**
 
 | Bộ mức ưu tiên | Số KB đổi Top-3 | KB đổi Top-3 | Thay đổi Top-3 cụ thể |
-|:---|:---:|:---:|:---|
+|:---|---:|:---:|:---|
 | Mặc định (tất cả Trung bình) | 1 | KB10 | `GS-G10 > GS-G09 > GS-G01` thay cho `GS-G10 > GS-G01 > GS-G09`: đảo hạng 2-3, cùng tập hợp 3/3 |
 | Ưu tiên Khu vực (`district` Cao, còn lại Thấp) | 2 | KB01, KB10 | KB01: `GS-G01 > GS-T06 > GS-G02` thay cho `GS-G01 > GS-G10 > GS-T06`; `GS-G10` rời Top-3 do không dạy Bình Thạnh, `GS-T06` lên hạng 2, `GS-G02` hạng 3 (trùng 2/3). KB10: `GS-G10 > GS-G09 > GS-G01` (đảo hạng 2-3, cùng tập 3/3) |
 | Ưu tiên Học phí (`fee` Cao, còn lại Thấp) | 1 | KB10 | `GS-G10 > GS-G09 > GS-G01` thay cho `GS-G10 > GS-G01 > GS-G09` (đảo hạng 2-3, cùng tập 3/3); KB01 giữ nguyên |
@@ -223,7 +223,7 @@ Với mô hình Weighted Scoring, người học nhìn thấy rõ điểm tổng
 **Bảng 5.9: Thành phần điểm và mức đóng góp của Top-3 gia sư tại KB01**
 
 | Hạng | Gia sư | Điểm tổng $S$ | Điểm thành phần `criteria_scores`<br/>(`fee`; `district`; `experience`; `rating`; `availability`) | Mức đóng góp `contributions`<br/>(`fee`; `district`; `experience`; `rating`; `availability`) |
-|:---:|:---|:---:|:---|:---|
+|:---:|:---|---:|:---|:---|
 | 1 | GS-G01 | 0,9375 | 1,0000; 1,0000; 0,7500; 1,0000; null | 0,2500; 0,2500; 0,1875; 0,2500; null |
 | 2 | GS-G10 | 0,7450 | 1,0000; 0,0000; 1,0000; 0,9800; null | 0,2500; 0,0000; 0,2500; 0,2450; null |
 | 3 | GS-T06 | 0,6250 | 0,0000; 1,0000; 1,0000; 0,5000; null | 0,0000; 0,2500; 0,2500; 0,1250; null |
