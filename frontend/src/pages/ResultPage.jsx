@@ -1,7 +1,8 @@
-import { motion, AnimatePresence } from 'motion/react'
+import { motion, AnimatePresence, LayoutGroup } from 'motion/react'
 import TutorCard from '../components/TutorCard'
 import SkeletonLoader from '../components/SkeletonLoader'
 import CriteriaIcon from '../components/CriteriaIcon'
+import { MOTION_SPRINGS } from '../motion/springs'
 import {
   CRITERIA_LIST,
   DEFAULT_PRIORITIES,
@@ -234,7 +235,9 @@ function ResultPage({
             <div className="rail-presets-box">
               <span className="presets-label">Nạp nhanh trọng số</span>
               <div className="presets-buttons">
-                <button
+                <motion.button
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.96 }}
                   type="button"
                   className="preset-btn"
                   onClick={() =>
@@ -248,8 +251,10 @@ function ResultPage({
                   }
                 >
                   Mặc định (w=2)
-                </button>
-                <button
+                </motion.button>
+                <motion.button
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.96 }}
                   type="button"
                   className="preset-btn"
                   onClick={() =>
@@ -263,8 +268,10 @@ function ResultPage({
                   }
                 >
                   Ưu tiên Học phí
-                </button>
-                <button
+                </motion.button>
+                <motion.button
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.96 }}
                   type="button"
                   className="preset-btn"
                   onClick={() =>
@@ -278,8 +285,10 @@ function ResultPage({
                   }
                 >
                   Ưu tiên KN &amp; Đánh giá
-                </button>
-                <button
+                </motion.button>
+                <motion.button
+                  whileHover={{ y: -1 }}
+                  whileTap={{ scale: 0.96 }}
                   type="button"
                   className="preset-btn preset-danger"
                   onClick={() =>
@@ -293,7 +302,7 @@ function ResultPage({
                   }
                 >
                   Thử ∑w_i = 0
-                </button>
+                </motion.button>
               </div>
             </div>
 
@@ -333,7 +342,8 @@ function ResultPage({
                       {PRIORITY_OPTIONS.map((opt) => {
                         const isActive = currentLevel === opt.value
                         return (
-                          <button
+                          <motion.button
+                            whileTap={!(isInactive || isUpdatingPriorities) ? { scale: 0.95 } : undefined}
                             key={opt.value}
                             type="button"
                             disabled={isInactive || isUpdatingPriorities}
@@ -346,9 +356,16 @@ function ResultPage({
                               )
                             }
                           >
+                            {isActive && (
+                              <motion.div
+                                layoutId={`cn03-pill-${criterion.key}`}
+                                className="active-pill-background"
+                                transition={MOTION_SPRINGS.snappy}
+                              />
+                            )}
                             <span className="step-label">{opt.shortLabel || opt.label}</span>
                             <span className="step-w">w={opt.weight}</span>
-                          </button>
+                          </motion.button>
                         )
                       })}
                     </div>
@@ -378,52 +395,60 @@ function ResultPage({
                 <SkeletonLoader count={Math.min(Math.max(1, Number(topK) || 3), 5)} />
               </motion.div>
             ) : status === 'success' && results.length > 0 ? (
-              <motion.div
-                key="tutor-results-list"
-                className="tutor-cards-list"
-                initial="hidden"
-                animate="visible"
-              >
-                <AnimatePresence mode="popLayout">
-                  {results.map((item, idx) => {
-                    const delta = rankDeltas[item.tutor_id]
-                    return (
-                      <motion.div
-                        layout
-                        key={item.tutor_id}
-                        className="tutor-card-container"
-                        custom={idx}
-                        initial="hidden"
-                        animate="visible"
-                        exit="exit"
-                        variants={cardItemVariants}
-                      >
-                        {delta !== undefined && delta !== 0 && (
-                          <motion.div
-                            layout="position"
-                            initial={{ opacity: 0, scale: 0.96 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            className={`rank-delta-indicator ${delta > 0 ? 'delta-up' : 'delta-down'}`}
-                          >
-                            {delta > 0
-                              ? `↑ Tăng ${delta} bậc sau khi điều chỉnh mức ưu tiên (CN03)`
-                              : `↓ Giảm ${Math.abs(delta)} bậc sau khi điều chỉnh mức ưu tiên (CN03)`}
-                          </motion.div>
-                        )}
-                        <TutorCard item={item} priorities={priorities} />
-                      </motion.div>
-                    )
-                  })}
-                </AnimatePresence>
-              </motion.div>
+              <LayoutGroup id="tutor-ranking">
+                <motion.div
+                  key="tutor-results-list"
+                  className="tutor-cards-list"
+                  initial="hidden"
+                  animate="visible"
+                >
+                  <AnimatePresence mode="popLayout">
+                    {results.map((item, idx) => {
+                      const delta = rankDeltas[item.tutor_id]
+                      return (
+                        <motion.div
+                          layout="position"
+                          key={item.tutor_id}
+                          className="tutor-card-container"
+                          custom={idx}
+                          initial="hidden"
+                          animate="visible"
+                          exit="exit"
+                          variants={cardItemVariants}
+                          transition={{ layout: MOTION_SPRINGS.liquid }}
+                        >
+                          {delta !== undefined && delta !== 0 && (
+                            <motion.div
+                              layout="position"
+                              initial={{ opacity: 0, y: delta > 0 ? 12 : -12, scale: 0.94 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, scale: 0.94 }}
+                              transition={MOTION_SPRINGS.snappy}
+                              className={`rank-delta-indicator ${delta > 0 ? 'delta-up' : 'delta-down'}`}
+                            >
+                              {delta > 0
+                                ? `↑ Tăng ${delta} bậc sau khi điều chỉnh mức ưu tiên (CN03)`
+                                : `↓ Giảm ${Math.abs(delta)} bậc sau khi điều chỉnh mức ưu tiên (CN03)`}
+                            </motion.div>
+                          )}
+                          <TutorCard item={item} priorities={priorities} />
+                        </motion.div>
+                      )
+                    })}
+                  </AnimatePresence>
+                </motion.div>
+              </LayoutGroup>
             ) : null}
           </AnimatePresence>
 
           {!isCalculating && status === 'zero_weight' && (
-            <div
+            <motion.div
               className="friendly-state-card state-zero-weight"
               role="region"
               aria-label="Tổng trọng số bằng 0"
+              initial={{ opacity: 0, y: 14, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={MOTION_SPRINGS.editorial}
             >
               <div className="state-icon state-icon-warning" aria-hidden="true">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -451,14 +476,17 @@ function ResultPage({
               >
                 Khôi phục trọng số mặc định (w = 2)
               </button>
-            </div>
+            </motion.div>
           )}
 
           {!isCalculating && status === 'no_match' && (
-            <div
+            <motion.div
               className="friendly-state-card state-no-match"
               role="region"
               aria-label="Không tìm thấy gia sư phù hợp"
+              initial={{ opacity: 0, y: 14, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={MOTION_SPRINGS.editorial}
             >
               <div className="state-icon" aria-hidden="true">
                 <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -504,14 +532,20 @@ function ResultPage({
                   Thay đổi điều kiện tìm kiếm
                 </button>
               )}
-            </div>
+            </motion.div>
           )}
 
           {!isCalculating && status === 'error' && (
-            <div className="friendly-state-card state-error" role="alert">
+            <motion.div
+              className="friendly-state-card state-error"
+              role="alert"
+              initial={{ opacity: 0, y: 14, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={MOTION_SPRINGS.editorial}
+            >
               <h3>Đã xảy ra lỗi khi gợi ý</h3>
               <p className="state-message">{message || 'Vui lòng kiểm tra lại thông số đầu vào và thử lại.'}</p>
-            </div>
+            </motion.div>
           )}
         </div>
       </div>

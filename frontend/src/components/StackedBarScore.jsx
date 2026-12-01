@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion } from 'motion/react'
+import { motion, AnimatePresence } from 'motion/react'
 import {
   CRITERIA_META,
   PRIORITY_LABEL_MAP,
@@ -114,7 +114,8 @@ function StackedBarScore({
               className={`stacked-bar-segment ${isHovered ? 'is-active' : ''}`}
               initial={{ width: 0 }}
               animate={{ width: `${seg.widthPercent.toFixed(3)}%` }}
-              transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
+              transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+              whileHover={{ filter: 'brightness(1.08)' }}
               style={{
                 backgroundColor: seg.color,
               }}
@@ -135,45 +136,59 @@ function StackedBarScore({
         })}
       </div>
 
-      {activeSegment ? (
-        <div
-          className="stacked-bar-tooltip"
-          role="status"
-          aria-live="polite"
-        >
-          <div className="tooltip-head">
-            <span
-              className="legend-dot"
-              style={{ backgroundColor: activeSegment.color }}
-            />
-            <strong>{activeSegment.label}</strong>
-            <span className="tooltip-badge">
-              {PRIORITY_LABEL_MAP[activeSegment.priorityLevel]}
-            </span>
-          </div>
-          <div className="tooltip-metrics">
-            <span>
-              Điểm chuẩn hóa <var>s_i</var>:{' '}
-              <strong>{formatScoreVi(activeSegment.scoreValue, 3)}</strong>
-            </span>
-            <span>
-              Mức ưu tiên <var>w_i</var>:{' '}
-              <strong>{activeSegment.weight}</strong>
-            </span>
-            <span>
-              Đóng góp <var>C_i</var>:{' '}
-              <strong>{formatScoreVi(activeSegment.contributionValue, 3)}</strong>
-            </span>
-            <span>
-              Tỷ trọng: <strong>{activeSegment.shareInTotalPercent.toFixed(1).replace('.', ',')}%</strong>
-            </span>
-          </div>
-        </div>
-      ) : (
-        <div className="stacked-bar-hint">
-          Di chuột hoặc nhấn phím Tab vào từng phân đoạn màu để xem chi tiết điểm thành phần <var>s_i</var>, trọng số <var>w_i</var> và mức đóng góp <var>C_i</var>.
-        </div>
-      )}
+      <AnimatePresence mode="wait" initial={false}>
+        {activeSegment ? (
+          <motion.div
+            key={`tip-${activeSegment.key}`}
+            className="stacked-bar-tooltip"
+            role="status"
+            aria-live="polite"
+            initial={{ opacity: 0, y: 5 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="tooltip-head">
+              <span
+                className="legend-dot"
+                style={{ backgroundColor: activeSegment.color }}
+              />
+              <strong>{activeSegment.label}</strong>
+              <span className="tooltip-badge">
+                {PRIORITY_LABEL_MAP[activeSegment.priorityLevel]}
+              </span>
+            </div>
+            <div className="tooltip-metrics">
+              <span>
+                Điểm chuẩn hóa <var>s_i</var>:{' '}
+                <strong>{formatScoreVi(activeSegment.scoreValue, 3)}</strong>
+              </span>
+              <span>
+                Mức ưu tiên <var>w_i</var>:{' '}
+                <strong>{activeSegment.weight}</strong>
+              </span>
+              <span>
+                Đóng góp <var>C_i</var>:{' '}
+                <strong>{formatScoreVi(activeSegment.contributionValue, 3)}</strong>
+              </span>
+              <span>
+                Tỷ trọng: <strong>{activeSegment.shareInTotalPercent.toFixed(1).replace('.', ',')}%</strong>
+              </span>
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="tip-hint"
+            className="stacked-bar-hint"
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -3 }}
+            transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          >
+            Di chuột hoặc nhấn phím Tab vào từng phân đoạn màu để xem chi tiết điểm thành phần <var>s_i</var>, trọng số <var>w_i</var> và mức đóng góp <var>C_i</var>.
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <div className="stacked-bar-legend">
         {appliedSegments.map((seg) => (
