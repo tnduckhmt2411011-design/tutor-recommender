@@ -102,7 +102,7 @@ Bảng A.1 liệt kê đủ 16 hồ sơ gia sư mẫu theo thứ tự trong tệ
 **Bảng A.1: Danh sách 16 hồ sơ gia sư mẫu**
 
 | STT | Mã gia sư | Môn dạy | Khu vực | Học phí (VNĐ/giờ) | Số năm KN | Hình thức dạy | Lịch rảnh | Đánh giá TB | Nguồn dữ liệu |
-|:---:|:---|:---|:---|:---:|:---:|:---:|:---|:---:|:---|
+|:---:|:---|:---|:---|---:|---:|:---:|:---|---:|:---|
 | 1 | GS-T06 | Toán, Lý, Hóa | Bình Thạnh, Gò Vấp, Phú Nhuận, Tân Bình, Tân Phú | 400.000 (*) | 20 | Trực tiếp | T2-tối, T4-tối, T6-tối (*) | để trống | Thu thập công khai |
 | 2 | GS-T07 | Anh Văn, Anh Văn GT | Bình Chánh, Nhà Bè, Quận 7, Quận 8 | 190.000 (*) | 6 | Trực tiếp | T3-tối, T5-tối, T7-sáng (*) | để trống | Thu thập công khai |
 | 3 | GS006 | Lý, Hóa | để trống | 190.000 | 5 | Trực tuyến | T2-tối, T3-tối, T4-tối, T5-tối | 4,6 | Giả lập |
@@ -213,7 +213,7 @@ Bảng D.1 tổng hợp đầy đủ tham số đầu vào và Top-3 kỳ vọng
 **Bảng D.1: Yêu cầu đầy đủ của 14 kịch bản thực nghiệm**
 
 | Mã KB | Môn | Hình thức | Khu vực | Ngân sách (VNĐ/giờ) | Khung giờ | Mức ưu tiên khác mặc định | Top-3 kỳ vọng |
-|:---:|:---|:---|:---|:---:|:---|:---|:---|
+|:---:|:---|:---|:---|---:|:---|:---|:---|
 | KB01 | Toán | Trực tiếp | Bình Thạnh | 200.000 | Không nhập | Mặc định (đều $w = 2$) | GS-G01, GS-G10, GS-T06 |
 | KB02 | Anh Văn | Trực tiếp | Quận 2 | 220.000 | Không nhập | Mặc định (đều $w = 2$) | GS-G11, GS-G12, GS-T07 |
 | KB03 | Anh Văn | Trực tiếp | Thủ Đức | 220.000 | Không nhập | Mặc định (đều $w = 2$) | GS-G12, GS-G11, GS-T07 |
@@ -234,7 +234,7 @@ Bảng D.1 tổng hợp đầy đủ tham số đầu vào và Top-3 kỳ vọng
 ### D.2. Quy trình tái lập kiểm thử và đo thời gian phản hồi
 
 Để chạy lại các phép đo trong Chương 5 bằng trình thông dịch Python của môi trường ảo `backend/.venv`, thực hiện hai lệnh sau:
-- **Chạy toàn bộ bộ kiểm thử và đo độ bao phủ (đứng tại thư mục `backend/`):** `pytest --cov=app --cov-report=term-missing -q` cho lại kết quả 200/200 bài đạt (độ bao phủ 97%, Bảng 5.1), bộ ca biên (Bảng 5.2) và kết quả 14 kịch bản (Bảng 5.3).
+- **Chạy toàn bộ kiểm thử và đo độ bao phủ (đứng tại thư mục `backend/`):** `pytest --cov=app --cov-report=term-missing -q` cho lại kết quả 200/200 bài đạt (độ bao phủ 97%, Bảng 5.1), bộ ca biên (Bảng 5.2) và kết quả 14 kịch bản (Bảng 5.3).
 - **Đo thời gian xử lý nội tại (`TestClient`, đứng tại thư mục gốc kho mã nguồn):** `python scripts/thesis/benchmark_latency.py` chạy lại phép đo 140 lượt và 700 lượt gọi liên tiếp (Mục 5.1.2).
 
 **Ghi chú nguồn Phụ lục D:** `backend/tests/scenarios/scenarios.json`, `backend/tests/scenarios/test_scenarios.py`, `backend/tests/api/test_boundary_muc_5_1.py`, `backend/tests/scenarios/test_sensitivity_muc_5_2.py`, `scripts/thesis/benchmark_latency.py`.

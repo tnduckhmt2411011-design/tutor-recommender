@@ -1,7 +1,7 @@
 # PHẦN MỞ ĐẦU VÀ HỒ SƠ BÀN GIAO
 
 > [!NOTE]
-> Tài liệu này chứa nội dung các trang bìa, phần mở đầu (đánh số La Mã `i-xiii`) và hồ sơ bàn giao của báo cáo đồ án. Khi xuất sang Word (`.docx`) bằng `scripts/thesis/build_docx.py`, phần Mục lục, Danh mục bảng biểu và Danh mục hình ảnh được sinh kèm trường động `TOC` và `PAGEREF` dạng chấm dẫn.
+> Tài liệu này chứa nội dung các trang bìa, phần mở đầu (đánh số La Mã `i-xiv`) và hồ sơ bàn giao của báo cáo đồ án. Khi xuất sang Word (`.docx`) bằng `scripts/thesis/build_docx.py`, phần Mục lục, Danh mục bảng biểu và Danh mục hình ảnh được sinh kèm trường động `TOC` và `PAGEREF` dạng chấm dẫn.
 
 ## 1. Căn cứ và phạm vi
 
@@ -29,7 +29,7 @@
 
 ### 3.1. Trang bìa chính
 
-> ỦY BAN NHÂN DÂN THÀNH PHỐ CẦN THƠ
+> **ỦY BAN NHÂN DÂN THÀNH PHỐ CẦN THƠ**
 > **TRƯỜNG ĐẠI HỌC KỸ THUẬT - CÔNG NGHỆ CẦN THƠ**
 > **KHOA CÔNG NGHỆ THÔNG TIN**
 
@@ -55,12 +55,19 @@
 
 ### 3.2. Trang bìa phụ
 
-> **BÁO CÁO ĐỒ ÁN KHOA HỌC MÁY TÍNH 1**
+> **ỦY BAN NHÂN DÂN THÀNH PHỐ CẦN THƠ**
+> **TRƯỜNG ĐẠI HỌC KỸ THUẬT - CÔNG NGHỆ CẦN THƠ**
+> **KHOA CÔNG NGHỆ THÔNG TIN**
+
+*(Chèn logo chính thức của Trường Đại học Kỹ thuật - Công nghệ Cần Thơ `docs/thesis/figures/logo_ctut.png`, căn giữa trang, bề rộng `3,0 cm`.)*
+
+> **BÁO CÁO ĐỒ ÁN**
+> **KHOA HỌC MÁY TÍNH 1**
+
+> **ĐỀ TÀI:**
 > **HỆ THỐNG KHUYẾN NGHỊ GIA SƯ**
 > **DỰA TRÊN PHƯƠNG PHÁP CONTENT-BASE FILTERING**
->
-> **Học kỳ:** Học kỳ 1, năm học 2026-2027
-> **Lớp:** Khoa học máy tính 2024
+
 > **GVHD:** ThS. Lê Anh Nhã Uyên
 >
 > **Sinh viên thực hiện:**
@@ -68,6 +75,8 @@
 > Trần Nguyễn Đức - KHMT2411011
 > Cao Khánh Ngọc - KHMT2411025
 >
+> **Lớp:** Khoa học máy tính 2024
+
 > Cần Thơ, 22 tháng 11 năm 2026
 
 ## 4. Lời cảm ơn

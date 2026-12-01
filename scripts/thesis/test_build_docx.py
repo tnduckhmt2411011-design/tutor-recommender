@@ -187,8 +187,12 @@ def test_create_reference_docx_configures_ml_margins_styles_and_times_new_roman(
     assert doc.styles["Heading 3"].font.size.pt == 13
     assert doc.styles["Heading 3"].font.bold is True
     assert doc.styles["Heading 3"].font.italic is True
-    assert doc.styles["Caption Table"].font.size.pt == 11
-    assert doc.styles["Caption Figure"].font.size.pt == 11
+    assert doc.styles["Caption Table"].font.size.pt == 13
+    assert doc.styles["Caption Figure"].font.size.pt == 13
+    for lvl in (1, 2, 3):
+        toc_name = next((s.name for s in doc.styles if s.name.lower() == f"toc {lvl}"), None)
+        assert toc_name is not None
+        assert doc.styles[toc_name].font.size.pt == 13
     assert doc.styles["Source Code"].font.size.pt == 10.0
 
 
@@ -533,3 +537,118 @@ def test_split_student_rows_accepts_hyphen_and_em_dash() -> None:
         ("Trần Nguyễn Đức", "KHMT2411011"),
         ("Cao Khánh Ngọc", "KHMT2411025"),
     ]
+
+
+def test_format_all_tables_applies_tiered_font_sizes_by_column_count() -> None:
+    doc = docx.Document()
+    specs = [
+        (3, False, 12.0),
+        (5, False, 11.0),
+        (5, True, 10.0),
+        (6, False, 10.5),
+        (8, False, 10.0),
+    ]
+    for ncols, dense_code, _ in specs:
+        tbl = doc.add_table(rows=2, cols=ncols)
+        for r_idx in range(2):
+            for c_idx in range(ncols):
+                if dense_code and r_idx == 1 and c_idx in (1, 2):
+                    tbl.rows[r_idx].cells[c_idx].text = "backend/app/schemas/search_request.py"
+                else:
+                    tbl.rows[r_idx].cells[c_idx].text = f"C{c_idx}"
+
+    build_docx._format_all_tables(doc)
+
+    assert len(doc.tables) == len(specs)
+    for tbl, (_, _, expected_pt) in zip(doc.tables, specs):
+        for row in tbl.rows:
+            for cell in row.cells:
+                for p in cell.paragraphs:
+                    for run in p.runs:
+                        assert run.font.size is not None
+                        assert run.font.size.pt == pytest.approx(expected_pt, abs=0.05)
+
+
+def test_smart_col_widths_protects_short_codes_like_kb01_from_mid_wrapping() -> None:
+    doc = docx.Document()
+    tbl = doc.add_table(rows=2, cols=6)
+    headers = ("Mã KB", "Mô tả nhu cầu", "Top-3 kỳ vọng", "Top-3 hệ thống", "Trùng", "Nhận xét thực nghiệm")
+    row1 = (
+        "KB01",
+        "Toán, trực tiếp, Bình Thạnh, ngân sách 200.000 VNĐ",
+        "1. GS-G01 (0,938)",
+        "1. GS-G01 (0,938)",
+        "3/3",
+        "Khớp thứ hạng và điểm số trên hệ thống.",
+    )
+    for c_idx, val in enumerate(headers):
+        tbl.rows[0].cells[c_idx].text = val
+    for c_idx, val in enumerate(row1):
+        tbl.rows[1].cells[c_idx].text = val
+
+    widths = build_docx._compute_smart_col_widths(tbl, PRINTABLE_WIDTH_TWIPS, cell_pt=10.5)
+    assert len(widths) == 6
+    assert sum(widths) == PRINTABLE_WIDTH_TWIPS
+    assert widths[0] >= 720
+
+
+def test_reinject_preserves_high_res_png_media_over_wps_downsampled(tmp_path: Path) -> None:
+    from PIL import Image
+    import io
+
+    def _make_png_bytes(size: tuple[int, int], color: tuple[int, int, int]) -> bytes:
+        buf = io.BytesIO()
+        Image.new("RGB", size, color).save(buf, format="PNG")
+        return buf.getvalue()
+
+    high_png = _make_png_bytes((2880, 1800), (20, 40, 80))
+    low_png = _make_png_bytes((1440, 900), (20, 40, 80))
+    same_png_orig = _make_png_bytes((1200, 1200), (10, 20, 30))
+    same_png_wps = _make_png_bytes((1200, 1200), (11, 20, 30))
+
+    wps_docx = tmp_path / "wps_out.docx"
+    dst_docx = tmp_path / "final.docx"
+    with zipfile.ZipFile(wps_docx, "w") as zf:
+        zf.writestr("word/settings.xml", b'<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"/>')
+        zf.writestr("word/document.xml", b'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body/></w:document>')
+        zf.writestr("word/media/image1.png", low_png)
+        zf.writestr("word/media/image2.png", same_png_wps)
+
+    orig_media = {
+        "word/media/image1.png": high_png,
+        "word/media/image2.png": same_png_orig,
+    }
+    build_docx._reinject_update_fields_in_docx(wps_docx, dst_docx, orig_media=orig_media)
+
+    with zipfile.ZipFile(dst_docx, "r") as zf:
+        assert build_docx._png_dimensions(zf.read("word/media/image1.png")) == (2880, 1800)
+        assert zf.read("word/media/image2.png") == same_png_wps
+
+    # Verify ordered-list mapping handles WPS renaming rId38.png -> image3.png
+    wps_renum = tmp_path / "wps_renum.docx"
+    dst_renum = tmp_path / "final_renum.docx"
+    doc_xml_with_blip = (
+        b'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
+        b'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+        b'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+        b'<w:body><w:p><w:r><w:drawing><a:blip r:embed="rId1"/></w:drawing></w:r></w:p></w:body></w:document>'
+    )
+    rels_xml = (
+        b'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        b'<Relationship Id="rId1" Target="media/image3.png"/>'
+        b'</Relationships>'
+    )
+    with zipfile.ZipFile(wps_renum, "w") as zf:
+        zf.writestr("word/settings.xml", b'<w:settings xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"/>')
+        zf.writestr("word/document.xml", doc_xml_with_blip)
+        zf.writestr("word/_rels/document.xml.rels", rels_xml)
+        zf.writestr("word/media/image3.png", low_png)
+
+    build_docx._reinject_update_fields_in_docx(
+        wps_renum,
+        dst_renum,
+        orig_media={"word/media/rId38.png": high_png},
+        orig_ordered_media=[high_png],
+    )
+    with zipfile.ZipFile(dst_renum, "r") as zf:
+        assert build_docx._png_dimensions(zf.read("word/media/image3.png")) == (2880, 1800)
