@@ -7,7 +7,7 @@
 
 - **Quy chuẩn áp dụng:** Cấu trúc, bố cục, trang bìa khung hoa văn kèm logo CTUT, hệ thống phông chữ `Times New Roman`, bảng chuẩn Booktabs và quy ước đánh số trang thống nhất theo mẫu báo cáo Đồ án/Bài tập lớn chuẩn của Khoa Công nghệ Thông tin, Trường Đại học Kỹ thuật - Công nghệ Cần Thơ.
 - **Nguồn nội dung:** `chuong-01` đến `chuong-06` trong cùng thư mục, `tai-lieu-tham-khao.md`, các bảng/hình trong `docs/thesis/figures/`.
-- **Tên đề tài dùng thống nhất:** “Hệ thống khuyến nghị gia sư dựa trên phương pháp Content-Base Filtering”.
+- **Tên đề tài dùng thống nhất:** “Hệ thống khuyến nghị gia sư dựa trên phương pháp Content-Based Filtering”.
 - **Đánh số trang:** Bìa chính và bìa phụ không đánh số trang; phần mở đầu (`LỜI CẢM ƠN` đến `DANH MỤC HÌNH ẢNH`) dùng số La Mã thường (`i, ii, iii, ...`) ở giữa chân trang; từ `CHƯƠNG 1` đến hết `PHỤ LỤC` dùng số Ả Rập (`1, 2, 3, ...`) ở giữa chân trang.
 
 ## 2. Bảng tổng hợp phần mở đầu
@@ -40,7 +40,7 @@
 
 > **ĐỀ TÀI:**
 > **HỆ THỐNG KHUYẾN NGHỊ GIA SƯ**
-> **DỰA TRÊN PHƯƠNG PHÁP CONTENT-BASE FILTERING**
+> **DỰA TRÊN PHƯƠNG PHÁP CONTENT-BASED FILTERING**
 
 > **GVHD:** ThS. Lê Anh Nhã Uyên
 >
@@ -66,7 +66,7 @@
 
 > **ĐỀ TÀI:**
 > **HỆ THỐNG KHUYẾN NGHỊ GIA SƯ**
-> **DỰA TRÊN PHƯƠNG PHÁP CONTENT-BASE FILTERING**
+> **DỰA TRÊN PHƯƠNG PHÁP CONTENT-BASED FILTERING**
 
 > **GVHD:** ThS. Lê Anh Nhã Uyên
 >

@@ -1,6 +1,6 @@
 """Kiểm thử thực nghiệm khảo sát độ nhạy tham số phục vụ Mục 5.2.
 
-Đề tài: Hệ thống khuyến nghị gia sư dựa trên phương pháp Content-Base Filtering
+Đề tài: Hệ thống khuyến nghị gia sư dựa trên phương pháp Content-Based Filtering
 Bao gồm đúng 10 bài test T1–T10 khảo sát:
 - T1: Tái lập baseline với delta=0.5, E_max=8 qua cơ chế patch (khớp 14/14 expected_top3)
 - T2: Hiệu lực của patch (chống vô hiệu hóa âm thầm)
@@ -734,7 +734,7 @@ def generate_raw_json_data() -> Path:
 
     output_payload = {
         "meta": {
-            "topic": "Hệ thống khuyến nghị gia sư dựa trên phương pháp Content-Base Filtering",
+            "topic": "Hệ thống khuyến nghị gia sư dựa trên phương pháp Content-Based Filtering",
             "git_commit": git_commit,
             "total_scenarios": len(all_scenarios),
             "total_tutors": len(all_tutors),

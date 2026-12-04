@@ -23,7 +23,7 @@ Với phương pháp lọc dựa trên nội dung (*Content-Based Filtering*), h
 
 Bảy đặc trưng trên có kiểu dữ liệu rất khác nhau. Môn học và khu vực so khớp theo tập hợp, còn hình thức dạy là biến phân loại. Trong dữ liệu hệ thống, học phí (VNĐ/giờ) là số nguyên không âm được đánh giá qua ngưỡng ngân sách mềm, trong khi kinh nghiệm là số thực không âm (bão hòa ở cận trên khi chấm điểm) và điểm đánh giá nằm trên thang điểm $[0, 5]$ (cho phép khuyết dữ liệu với gia sư mới). Riêng lịch rảnh tính theo tỷ lệ giao giữa hai tập khung giờ. Vì các thuộc tính không cùng bản chất như vậy, hệ thống không gom tất cả thành một vector để tính độ tương đồng cosine (*cosine similarity*). Cách tính cosine thường hợp với dữ liệu văn bản tự do hơn.
 
-Xét theo phân loại của Adomavicius và Tuzhilin [2], hướng tiếp cận của đề tài thuộc nhánh Content-Based Filtering (tên đề tài đăng ký ghi là “Content-Base Filtering”). Toàn bộ gợi ý chỉ dựa trên việc so sánh hồ sơ gia sư với yêu cầu hiện tại của người học, không dùng lịch sử tương tác giữa nhiều người dùng. Quy trình xử lý gồm hai bước: lọc các điều kiện bắt buộc trước, sau đó chấm điểm từng tiêu chí về đoạn $[0, 1]$ rồi cộng có trọng số (*Weighted Scoring*).
+Xét theo phân loại của Adomavicius và Tuzhilin [2], hướng tiếp cận của đề tài thuộc nhánh Content-Based Filtering. Toàn bộ gợi ý chỉ dựa trên việc so sánh hồ sơ gia sư với yêu cầu hiện tại của người học, không dùng lịch sử tương tác giữa nhiều người dùng. Quy trình xử lý gồm hai bước: lọc các điều kiện bắt buộc trước, sau đó chấm điểm từng tiêu chí về đoạn $[0, 1]$ rồi cộng có trọng số (*Weighted Scoring*).
 
 ## 2.3. Lọc theo điều kiện bắt buộc và Weighted Scoring
 

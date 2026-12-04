@@ -121,10 +121,7 @@ GS360 là một nền tảng gia sư đầy đủ (đăng ký, đặt lịch, th
 **8. Nếu có 10.000 hồ sơ thì hệ thống còn chạy được không?**
 Bộ lọc hiện duyệt tuần tự trên 16 hồ sơ, chưa kiểm chứng ở quy mô lớn. Với 10.000 hồ sơ cần đánh chỉ mục theo môn và khu vực rồi đo lại; nhóm chưa thực hiện nên không đưa ra con số.
 
-**9. Vì sao tên đề tài ghi “Content-Base” nhưng trong bài dùng “Content-Based”?**
-Tên đề tài giữ nguyên theo bản đã đăng ký. Khi trình bày phương pháp, báo cáo dùng thuật ngữ chuẩn “Content-Based Filtering”. Nếu hội đồng yêu cầu, nhóm sẽ điều chỉnh tên trong văn bản chính thức.
-
-**10. Vì sao mặc định Top-3?**
+**9. Vì sao mặc định Top-3?**
 API cho phép chọn tham số `top_k` là số nguyên trong đoạn $[1, 20]$ và giao diện cung cấp lựa chọn `{3, 5, 10}`, mặc định `3` để danh sách gọn (khi nạp nhanh kịch bản hệ thống đặt lại `top_k = 3`). Các kịch bản đánh giá cũng dùng Top-3 để so sánh nhất quán.
 
 ## 7. Câu không nên nói

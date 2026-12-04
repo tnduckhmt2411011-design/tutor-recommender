@@ -922,7 +922,7 @@ def _render_cover_blocks(
         p_top.paragraph_format.right_indent = Cm(0.6)
         p_top.paragraph_format.space_before = Pt(0)
         p_top.paragraph_format.space_after = Pt(0)
-        p_top.paragraph_format.line_spacing = Pt(66)
+        p_top.paragraph_format.line_spacing = Pt(26)
         r_top = p_top.add_run("\u00a0")
         r_top.font.name = FONT_NAME
         r_top.font.size = Pt(1.0)
@@ -936,16 +936,16 @@ def _render_cover_blocks(
                     anchor_p,
                     line,
                     size_pt=14.0,
-                    space_before=(0.0 if is_sub_cover else 66.0) if j == 0 else 0.0,
-                    space_after=12.0 if j == len(blk) - 1 else 4.0,
+                    space_before=(0.0 if is_sub_cover else 40.0) if j == 0 else 0.0,
+                    space_after=22.0 if j == len(blk) - 1 else 6.0,
                 )
             p_logo = anchor_p.insert_paragraph_before("")
             p_logo.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p_logo.paragraph_format.first_line_indent = Cm(0)
             p_logo.paragraph_format.left_indent = Cm(-0.4)
             p_logo.paragraph_format.right_indent = Cm(0.6)
-            p_logo.paragraph_format.space_before = Pt(12)
-            p_logo.paragraph_format.space_after = Pt(12)
+            p_logo.paragraph_format.space_before = Pt(20)
+            p_logo.paragraph_format.space_after = Pt(22)
             if logo_png.exists():
                 p_logo.add_run().add_picture(str(logo_png), width=Cm(3.0))
             last_p = p_logo
@@ -955,7 +955,7 @@ def _render_cover_blocks(
                     anchor_p,
                     line,
                     size_pt=15.0,
-                    space_after=18.0 if j == len(blk) - 1 else 4.0,
+                    space_after=34.0 if j == len(blk) - 1 else 6.0,
                 )
         elif idx == 2 and len(blocks) >= 5:
             for j, line in enumerate(blk):
@@ -964,7 +964,7 @@ def _render_cover_blocks(
                     anchor_p,
                     line,
                     size_pt=sz,
-                    space_after=20.0 if j == len(blk) - 1 else 6.0,
+                    space_after=36.0 if j == len(blk) - 1 else 8.0,
                 )
         elif idx == 3 and len(blocks) >= 5:
             j = 0
@@ -979,14 +979,14 @@ def _render_cover_blocks(
                         j = next_j
                         continue
                 if s_strip.startswith("**GVHD:"):
-                    last_p = _add_cover_line(anchor_p, line, size_pt=13.0, space_after=10.0)
+                    last_p = _add_cover_line(anchor_p, line, size_pt=13.0, space_after=16.0)
                 elif s_strip.startswith(("**LỚP:", "**Lớp:")):
                     last_p = _add_cover_line(
                         anchor_p,
                         line,
                         size_pt=13.0,
-                        space_before=10.0,
-                        space_after=36.0,
+                        space_before=16.0,
+                        space_after=72.0,
                     )
                 elif s_strip:
                     last_p = _add_cover_line(anchor_p, line, size_pt=13.0, space_after=3.0)

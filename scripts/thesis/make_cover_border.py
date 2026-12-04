@@ -14,17 +14,18 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "report/figures/khung_trang_bia.png"
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "docs/thesis/figures/khung_trang_bia.png"
 
 # A4 dung ti le 210:297; 300 DPI -> 2480 x 3508
 W, H = 2480, 3508
-MARGIN = 130          # le khung ngoai
-FRAME_OUT_W = 12      # net dam ngoai
-FRAME_IN_GAP = 95     # khoang cach den khung trong
-FRAME_IN_W = 5        # net mong trong
+MARGIN = 150          # le khung ngoai
+FRAME_OUT_W = 16      # net dam ngoai
+FRAME_IN_GAP = 28     # khoang cach den khung trong
+FRAME_IN_W = 4        # net mong trong
 ART = 560             # kich thuoc vung hoa van goc
 INK = (0, 0, 0, 255)
+ORNAMENTS = False     # False: khung kep tron (net dam ngoai + net mong trong), khong hoa van goc
 
 
 def bezier(p0, p1, p2, p3, n=120):
@@ -161,7 +162,7 @@ def main() -> int:
         (MARGIN, H - MARGIN - ART, corner.transpose(Image.FLIP_TOP_BOTTOM)),  # trai-duoi
         (W - MARGIN - ART, H - MARGIN - ART, corner.transpose(Image.ROTATE_180)),  # phai-duoi
     ]
-    for x, y, art in positions:
+    for x, y, art in (positions if ORNAMENTS else []):
         img.paste(art, (x, y), art)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "topic": "Hệ thống khuyến nghị gia sư dựa trên phương pháp Content-Base Filtering",
+    "topic": "Hệ thống khuyến nghị gia sư dựa trên phương pháp Content-Based Filtering",
     "git_commit": "f66f065b0e7b0680e426ee9eeb5c882b90b658fa",
     "total_scenarios": 14,
     "total_tutors": 16,
