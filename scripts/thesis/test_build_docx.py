@@ -130,7 +130,7 @@ def test_split_front_matter_extracts_covers_and_front_sections_per_ml_standard()
 
     cover = "\n".join(parts["cover_lines"])
     assert "TRƯỜNG ĐẠI HỌC KỸ THUẬT - CÔNG NGHỆ CẦN THƠ" in cover
-    assert "CONTENT-BASE FILTERING" in cover
+    assert "CONTENT-BASED FILTERING" in cover
     assert "ThS. Lê Anh Nhã Uyên" in cover
     assert len(parts["cover_main_blocks"]) == 5
     assert len(parts["cover_sub_blocks"]) >= 1

@@ -7,7 +7,7 @@
 
 - **Thời lượng chuẩn:** 15–18 phút trình bày + 4 phút demo (chạy xen ngay sau Slide 29 hoặc dùng 4 ảnh Hình 4.1–4.4) + 5–10 phút hỏi đáp.
 - **Phương án rút gọn nếu Hội đồng giới hạn 12–14 phút:** lướt nhanh 10 giây ở các slide giới thiệu đầu phần, tóm gọn phần công thức chi tiết ở Slide 16–18, và chạy demo 3 phút theo [kich-ban-demo-bao-ve.md](kich-ban-demo-bao-ve.md).
-- **Tên đề tài chuẩn (dùng thống nhất trên Slide 1 và Slide 40):** HỆ THỐNG KHUYẾN NGHỊ GIA SƯ DỰA TRÊN PHƯƠNG PHÁP CONTENT-BASE FILTERING.
+- **Tên đề tài chuẩn (dùng thống nhất trên Slide 1 và Slide 40):** HỆ THỐNG KHUYẾN NGHỊ GIA SƯ DỰA TRÊN PHƯƠNG PHÁP CONTENT-BASED FILTERING.
 - **Điều phối thuyết trình nội bộ (không hiển thị lên slide):**
   - **Cao Khánh Ngọc:** Mở đầu (Slide 1–2), Phần 1 (Slide 3–6), Phần 2 (Slide 7–10), Phần 6 (Slide 36–40).
   - **Trần Nguyễn Đức:** Phần 3 (Slide 11–22), Phần 5 (Slide 30–35).
@@ -22,13 +22,13 @@
 
 - **Đơn vị:** Trường Đại học Kỹ thuật - Công nghệ Cần Thơ — Khoa Công nghệ Thông tin.
 - **Học phần:** Báo cáo Đồ án Khoa học máy tính 1.
-- **Đề tài:** HỆ THỐNG KHUYẾN NGHỊ GIA SƯ DỰA TRÊN PHƯƠNG PHÁP CONTENT-BASE FILTERING.
+- **Đề tài:** HỆ THỐNG KHUYẾN NGHỊ GIA SƯ DỰA TRÊN PHƯƠNG PHÁP CONTENT-BASED FILTERING.
 - **GVHD:** ThS. Lê Anh Nhã Uyên.
 - **Nhóm thực hiện:** Lê Thị Bích Chuyền (`KHMT2411037`), Trần Nguyễn Đức (`KHMT2411011`), Cao Khánh Ngọc (`KHMT2411025`) — Lớp KHMT 2024 (Cần Thơ, 22 tháng 11 năm 2026).
 
 **Lời thoại**
 
-“Kính thưa quý thầy cô trong Hội đồng. Nhóm em gồm ba thành viên đến từ lớp Khoa học máy tính 2024, hôm nay xin trình bày đồ án Khoa học máy tính 1 với đề tài *Hệ thống khuyến nghị gia sư dựa trên phương pháp Content-Base Filtering*, dưới sự hướng dẫn của cô ThS. Lê Anh Nhã Uyên. Em là Cao Khánh Ngọc, xin đại diện nhóm bắt đầu phần trình bày.”
+“Kính thưa quý thầy cô trong Hội đồng. Nhóm em gồm ba thành viên đến từ lớp Khoa học máy tính 2024, hôm nay xin trình bày đồ án Khoa học máy tính 1 với đề tài *Hệ thống khuyến nghị gia sư dựa trên phương pháp Content-Based Filtering*, dưới sự hướng dẫn của cô ThS. Lê Anh Nhã Uyên. Em là Cao Khánh Ngọc, xin đại diện nhóm bắt đầu phần trình bày.”
 
 **Hình/bảng minh họa:** Logo CTUT (`logo_ctut.png`) và ảnh minh họa Editorial/Bauhaus bên phải (`cover_right_illustration.png`).
 
@@ -39,7 +39,7 @@
 **Trên slide**
 
 1. **01 · Tổng quan về đề tài:** Bối cảnh 7 đặc trưng, khảo sát hiện trạng và mục tiêu.
-2. **02 · Cơ sở lý thuyết và công nghệ:** Content-Based Filtering, công thức (2.1) và công nghệ.
+2. **02 · Cơ sở lý thuyết và công nghệ:** Content-Based Filtering, công thức Weighted Scoring và công nghệ.
 3. **03 · Phân tích và thiết kế hệ thống:** Yêu cầu, dữ liệu, ngưỡng, hàm điểm và kiến trúc.
 4. **04 · Xây dựng hệ thống và minh họa UI:** Module scoring, API và giao diện React CN01–CN03.
 5. **05 · Kiểm thử và đánh giá thực nghiệm:** 200 bài TDD, ca biên, 14 kịch bản và độ nhạy.
@@ -62,7 +62,7 @@
 - **Lộ trình:** `[1. Tổng quan]` → 2. Lý thuyết & CN → 3. Phân tích & TK → 4. Xây dựng HT → 5. Kiểm thử & ĐG → 6. Kết luận.
 - **Nội dung trọng tâm:**
   - Bối cảnh 7 đặc trưng và xung đột tiêu chí.
-  - Khảo sát 3 nền tảng thực tế và GS360 [3].
+  - Khảo sát 3 nền tảng thực tế và GS360.
   - Mục tiêu, phạm vi và quỹ 300 giờ nhóm.
 - **Câu hỏi dẫn dắt:** *Vì sao lọc từng điều kiện riêng lẻ vẫn chưa giúp người học chọn nhanh được gia sư phù hợp?*
 
@@ -94,12 +94,12 @@
 
 **Trên slide**
 
-- **Bảng 1.1 & GS360 [3]:**
+- **Khảo sát nền tảng & GS360:**
   - `Hội nhóm FB & Trung tâm`: Tin rời rạc, ghép cặp thủ công.
   - `giasudatviet.com`: Chỉ chia trang theo môn, thiếu xếp hạng điểm.
   - `giasudantri.vn`: Bài giới thiệu rời rạc, ít chiều lọc cấu trúc.
   - `daythem.com`: Lọc môn/lịch, xếp theo thời gian hoạt động.
-  - Đồ án `GS360 [3]`: Quản lý toàn trình, thiếu bộ chấm điểm `[0,1]`.
+  - Đồ án `GS360`: Quản lý toàn trình, thiếu bộ chấm điểm `[0,1]`.
 - **Khoảng trống lựa chọn:** Bộ máy xếp hạng có trọng số nằm giữa bước lọc và quyết định chọn.
 
 **Lời thoại**
@@ -114,9 +114,9 @@
 
 **Trên slide**
 
-- **4 mục tiêu (Mục 1.4):** Module tính điểm · Dịch vụ API FastAPI · Giao diện React CN01–CN03 · Thực nghiệm KB01–KB14.
+- **4 mục tiêu:** Module tính điểm · Dịch vụ API FastAPI · Giao diện React CN01–CN03 · Thực nghiệm KB01–KB14.
 - **Phạm vi & ranh giới:** 1 tác nhân người học, 1 môn/truy vấn, 16 hồ sơ mẫu; không cài đặt tài khoản, đặt lịch, thanh toán.
-- **Quỹ thời gian (Bảng 1.2):** `100 giờ/TV` (`300 giờ` nhóm), trọng tâm C3–C4 (`60%`) và C5 (`16%`).
+- **Quỹ thời gian:** `100 giờ/TV` (`300 giờ` nhóm), trọng tâm C3–C4 (`60%`) và C5 (`16%`).
 
 **Lời thoại**
 
@@ -134,9 +134,9 @@
 
 - **Lộ trình:** 1. Tổng quan → `[2. Lý thuyết & CN]` → 3. Phân tích & TK → 4. Xây dựng HT → 5. Kiểm thử & ĐG → 6. Kết luận.
 - **Nội dung trọng tâm:**
-  - Đối chiếu 3 phương pháp khuyến nghị (Bảng 2.1).
-  - Content-Based cấu trúc & công thức `(2.1)`.
-  - Tác động trọng số (`Bảng 2.2`) & công nghệ cài đặt.
+  - Đối chiếu 3 phương pháp khuyến nghị.
+  - Content-Based cấu trúc & công thức Weighted Scoring.
+  - Tác động trọng số & công nghệ cài đặt.
 - **Câu hỏi dẫn dắt:** *Vì sao chọn Content-Based Filtering kết hợp Weighted Scoring khi hệ thống chưa có dữ liệu lịch sử?*
 
 **Lời thoại**
@@ -151,7 +151,7 @@
 
 **Trên slide**
 
-- **Bảng 2.1 [2]:** `Content-Based` (khớp thuộc tính, **chọn**), `Collaborative Filtering` (cần lịch sử, *cold-start*), `Hybrid` (hướng nâng cấp).
+- **So sánh 3 phương pháp:** `Content-Based` (khớp thuộc tính, **chọn**), `Collaborative Filtering` (cần lịch sử, *cold-start*), `Hybrid` (hướng nâng cấp).
 - **Lợi thế Content-Based:** Hoạt động từ ngày đầu trên 7 thuộc tính, minh bạch từng điểm số.
 
 **Lời thoại**
@@ -168,7 +168,7 @@
 
 - **Không dùng cosine similarity:** Hỗn hợp tập hợp, phân loại, số thực ngưỡng mềm và giao khung giờ.
 - **Hai pha:** Lọc điều kiện bắt buộc → Chấm điểm $[0, 1]$ và tổng hợp.
-- **Công thức Weighted Scoring (2.1) [1]:** $S(g) = \frac{\sum_{i \in A} w_i \times s_i(g)}{\sum_{j \in A} w_j}$; đóng góp $C_i = \frac{w_i \times s_i(g)}{\sum_{j \in A} w_j}$ với $\sum_{i \in A} C_i = S(g)$.
+- **Công thức Weighted Scoring:** $S(g) = \frac{\sum_{i \in A} w_i \times s_i(g)}{\sum_{j \in A} w_j}$; đóng góp $C_i = \frac{w_i \times s_i(g)}{\sum_{j \in A} w_j}$ với $\sum_{i \in A} C_i = S(g)$.
 
 **Lời thoại**
 
@@ -182,9 +182,9 @@
 
 **Trên slide**
 
-- **Biểu đồ dốc Bảng 2.2:** Đổi trọng số `3:1:1` sang `1:3:1` đảo hạng ngay trên 3 gia sư (`A: 0,76→0,36`, `B: 0,74→0,90`, `C: 0,64→0,88`).
-- **Backend:** Python 3.12 · FastAPI [4] · Pydantic v2.
-- **Frontend & Lưu trữ:** React 19 [5] · Vite · JSON & CSV đối chiếu.
+- **Minh họa đảo trọng số:** Đổi trọng số `3:1:1` sang `1:3:1` đảo hạng ngay trên 3 gia sư (`A: 0,76→0,36`, `B: 0,74→0,90`, `C: 0,64→0,88`).
+- **Backend:** Python 3.12 · FastAPI · Pydantic v2.
+- **Frontend & Lưu trữ:** React 19 · Vite · JSON & CSV đối chiếu.
 
 **Lời thoại**
 
@@ -252,9 +252,9 @@
 
 **Trên slide**
 
-- **Bảng 3.2:** Lọc cứng (`Môn học`, `Hình thức`, `|L ∩ T| ≥ 1`) · Chấm điểm `[0,1]` (`Lịch rảnh`, `Học phí mềm δ=0,5`, `Khu vực tắt khi online`, `Kinh nghiệm E_max=8`, `Đánh giá null→0,5`).
-- **`TutorProfile` (Bảng 3.3 — 9 trường):** Kèm `avg_rating` (`điểm_đánh_giá_tb`) nullable và `data_source` (`nguồn_dữ_liệu`), đối khớp `100% CSV ↔ JSON`.
-- **`SearchRequest` (Bảng 3.4 — 7 trường):** `priorities[5] ∈ {0..3}`, `top_k` (`số_kết_quả`) mặc định `3` (`[1, 20]`), chặn trường thừa (`extra=forbid`) ở biên `422`.
+- **Phân loại 7 đặc trưng:** Lọc cứng (`Môn học`, `Hình thức`, `|L ∩ T| ≥ 1`) · Chấm điểm `[0,1]` (`Lịch rảnh`, `Học phí mềm δ=0,5`, `Khu vực tắt khi online`, `Kinh nghiệm E_max=8`, `Đánh giá null→0,5`).
+- **`TutorProfile` (9 trường):** Kèm `avg_rating` (`điểm_đánh_giá_tb`) nullable và `data_source` (`nguồn_dữ_liệu`), đối khớp `100% CSV ↔ JSON`.
+- **`SearchRequest` (7 trường):** `priorities[5] ∈ {0..3}`, `top_k` (`số_kết_quả`) mặc định `3` (`[1, 20]`), chặn trường thừa (`extra=forbid`) ở biên `422`.
 
 **Lời thoại**
 
@@ -268,8 +268,8 @@
 
 **Trên slide**
 
-- **Bảng 3.5:** Bỏ qua (`0`) · Thấp (`1`) · Trung bình (`2`, mặc định CN01) · Cao (`3`) — chuẩn hóa động không cần tổng `100%`.
-- **Ngưỡng Bảng 3.7:** Với $n \in \{1..5\}$ tiêu chí hiệu lực (`w_i > 0`, trừ Đánh giá gán trung tính `0,500`), số trường tối thiểu là **`1, 2, 2, 3, 4`** (`∑w_i = 0 ⇒ zero_weight`; `n = 0` chỉ Đánh giá `⇒` ngưỡng `0`).
+- **Quy đổi trọng số:** Bỏ qua (`0`) · Thấp (`1`) · Trung bình (`2`, mặc định CN01) · Cao (`3`) — chuẩn hóa động không cần tổng `100%`.
+- **Ngưỡng dữ liệu:** Với $n \in \{1..5\}$ tiêu chí hiệu lực (`w_i > 0`, trừ Đánh giá gán trung tính `0,500`), số trường tối thiểu là **`1, 2, 2, 3, 4`** (`∑w_i = 0 ⇒ zero_weight`; `n = 0` chỉ Đánh giá `⇒` ngưỡng `0`).
 - Hồ sơ dưới ngưỡng tách vào `insufficient_data_candidates`; nếu `0` hồ sơ đạt `⇒` `no_match` biến thể `2`.
 
 **Lời thoại**
@@ -301,7 +301,7 @@
 **Trên slide**
 
 - **Kinh nghiệm:** $\min(E \div 8, 1)$ · **Đánh giá:** $R \div 5$ (mặc định trung tính `0,500` nếu `null`) · **Lịch rảnh:** $\lvert L \cap T \rvert \div \lvert L \rvert$.
-- **Xử lý khuyết sau Bảng 3.7:** Thiếu học phí/KN gán $s_i = 0$ nhưng giữ $w_i$ ở mẫu số để ứng viên đủ hồ sơ luôn xếp trên; riêng khuyết đánh giá nhận `0,500` tránh bất lợi cho gia sư mới.
+- **Xử lý khuyết sau ngưỡng dữ liệu:** Thiếu học phí/KN gán $s_i = 0$ nhưng giữ $w_i$ ở mẫu số để ứng viên đủ hồ sơ luôn xếp trên; riêng khuyết đánh giá nhận `0,500` tránh bất lợi cho gia sư mới.
 
 **Lời thoại**
 
@@ -317,7 +317,7 @@
 
 - **Đầu vào (`w_i = 2` đều nhau → rút gọn `÷ 5`):** Phí `0,70` · Quận `1,00` · KN `0,50` · ĐG `0,90` · Lịch `2/3`.
 - **Tổng hợp & đóng góp $C_i$:** $S(g) = \dfrac{0{,}70 + 1{,}00 + 0{,}50 + 0{,}90 + 2/3}{5} = \dfrac{113}{150} \approx 0{,}753$ (`0,140 + 0,200 + 0,100 + 0,180 + 0,133`).
-- **Đối chiếu:** Khớp `100%` giữa tính tay Mục 3.6 và lõi Python `backend/app/scoring/`.
+- **Đối chiếu:** Khớp `100%` giữa tính tay và lõi Python `backend/app/scoring/`.
 
 **Lời thoại**
 
@@ -331,11 +331,11 @@
 
 **Trên slide**
 
-- **Lưu đồ ISO 5807 (Hình 3.1):**
+- **Lưu đồ ISO 5807:**
   1. Kiểm tra đầu vào CN01 (lỗi trả `HTTP 422`).
   2. Nạp 16 hồ sơ & lọc điều kiện bắt buộc (`no_match` biến thể 1).
   3. Kiểm tra tổng trọng số ($\sum w_i = 0 \Rightarrow$ `zero_weight`).
-  4. Lọc ngưỡng dữ liệu Bảng 3.7 (`no_match` biến thể 2).
+  4. Lọc ngưỡng dữ liệu tối thiểu (`no_match` biến thể 2).
   5. Chấm điểm, phá hòa `tutor_id`, trả Top-$k$ & vòng lặp CN03.
 
 **Lời thoại**
@@ -366,11 +366,11 @@
 
 **Trên slide**
 
-- **Chuỗi gọi hàm 5 bước (Hình 3.3):**
+- **Chuỗi gọi hàm 5 bước:**
   1. `TutorRepository.get_all()` nạp kho 16 hồ sơ.
   2. `filter_mandatory()` loại ứng viên lệch điều kiện cứng.
   3. `compute_effective_weights()` tính trọng số & tắt Khu vực nếu `online`.
-  4. `filter_eligible_candidates()` tách hồ sơ dưới ngưỡng Bảng 3.7.
+  4. `filter_eligible_candidates()` tách hồ sơ dưới ngưỡng dữ liệu tối thiểu.
   5. `score_and_rank()` trả danh sách xếp hạng, API bọc thành `RecommendationResponse` cho React UI.
 
 **Lời thoại**
@@ -385,8 +385,8 @@
 
 **Trên slide**
 
-- **Hình 3.4 (CN01):** Biểu mẫu nhu cầu, lưới lịch `7×3` và 5 bộ chọn mức ưu tiên.
-- **Hình 3.5 (CN02 & CN03):** Thẻ kết quả Top-$k$, thanh xếp chồng $C_i$ và khung tinh chỉnh tại chỗ.
+- **Phác thảo CN01:** Biểu mẫu nhu cầu, lưới lịch `7×3` và 5 bộ chọn mức ưu tiên.
+- **Phác thảo CN02 & CN03:** Thẻ kết quả Top-$k$, thanh xếp chồng $C_i$ và khung tinh chỉnh tại chỗ.
 
 **Lời thoại**
 
@@ -421,8 +421,8 @@
 
 **Trên slide**
 
-- **Bảng 4.1:** Backend Python `3.12.7` · FastAPI `0.162.0` · Pydantic `2.14.2` | Frontend Node `v24.19.0` · React `19.3.1` · Vite `8.3.5` · `motion 14.9.0`.
-- **Bộ 16 hồ sơ (Bảng A.1):** Phủ 9 môn; 14 giả lập (`simulated`) + 2 công khai ẩn danh (`GS-T06`, `GS-T07` — `public_collected`, gắn `(*)` và `null` đánh giá).
+- **Ngăn xếp công nghệ:** Backend Python `3.12.7` · FastAPI `0.162.0` · Pydantic `2.14.2` | Frontend Node `v24.19.0` · React `19.3.1` · Vite `8.3.5` · `motion 14.9.0`.
+- **Bộ 16 hồ sơ mẫu:** Phủ 9 môn; 14 giả lập (`simulated`) + 2 công khai ẩn danh (`GS-T06`, `GS-T07` — `public_collected`, gắn `(*)` và `null` đánh giá).
 - **Kiểm tra toàn vẹn:** `scripts/validate_tutors.py` khớp từng ô JSON ↔ CSV.
 
 **Lời thoại**
@@ -438,7 +438,7 @@
 **Trên slide**
 
 - **Gói `backend/app/scoring/`:** `filters → weights → eligibility → criteria → ranker` (**0 import** web framework).
-- **Năm chốt chặn kỹ thuật (Mục 4.3.1):**
+- **Năm chốt chặn kỹ thuật:**
   - `QĐ-A`: Ngân sách `B = 0` → `s_fee = 1` nếu `P = 0`, ngược lại `0` (tránh chia `0`).
   - `QĐ-B`: Tham số âm hoặc sai miền → hàm thuần tự ném `ValueError`.
   - `QĐ-C`: Học `online` hoặc bỏ trống quận → tự tắt `w_district_eff = 0`.
@@ -458,8 +458,8 @@
 **Trên slide**
 
 - **3 điểm cuối:** `POST /api/recommend` · `GET /health` · `GET /docs` (Swagger UI).
-- **Bảng 4.4:** HTTP 200 (`success`, `no_match` biến thể 1–2, `zero_weight`) và HTTP 422 (`extra="forbid"`, `top_k ∉ [1, 20]`).
-- **Bảng 4.6 (Frontend):** Chặn form hợp lệ · Báo lỗi kết nối · `requestSeq` chặn phản hồi cũ ghi đè.
+- **Mã phản hồi:** HTTP 200 (`success`, `no_match` biến thể 1–2, `zero_weight`) và HTTP 422 (`extra="forbid"`, `top_k ∉ [1, 20]`).
+- **Bảo vệ hai phía (Frontend):** Chặn form hợp lệ · Báo lỗi kết nối · `requestSeq` chặn phản hồi cũ ghi đè.
 
 **Lời thoại**
 
@@ -505,8 +505,8 @@
 
 **Trên slide**
 
-- **CN03 (Hình 4.3):** Hạ Học phí & Khu vực = `0`, nâng KN & Đánh giá = `Cao` ⇒ `GS-G10` lên **Hạng 1 (`0,990`, `↑1`)**.
-- **Biên $\sum w_i = 0$ (Hình 4.4):** Vẫn giữ `Hợp lệ: 5 ứng viên`, hiện cảnh báo `zero_weight` & nút khôi phục `w = 2`.
+- **CN03:** Hạ Học phí & Khu vực = `0`, nâng KN & Đánh giá = `Cao` ⇒ `GS-G10` lên **Hạng 1 (`0,990`, `↑1`)**.
+- **Biên $\sum w_i = 0$:** Vẫn giữ `Hợp lệ: 5 ứng viên`, hiện cảnh báo `zero_weight` & nút khôi phục `w = 2`.
 - **Tiếp theo:** Trình diễn live 4 phút theo [kich-ban-demo-bao-ve.md](kich-ban-demo-bao-ve.md).
 
 **Lời thoại**
@@ -542,7 +542,7 @@
 
 **Trên slide**
 
-- **3 chỉ số TDD (Bảng 5.1):** **`200/200`** đạt (`1,18s`) · **`97%`** coverage (`340/351` câu lệnh; API/schemas `100%`) · **`3,54 ms`** TB (`140` calls).
+- **3 chỉ số TDD:** **`200/200`** đạt (`1,18s`) · **`97%`** coverage (`340/351` câu lệnh; API/schemas `100%`) · **`3,54 ms`** TB (`140` calls).
 - **Chịu tải `benchmark_latency.py`:** `140` lượt (TB `3,54 ms` · max `7,97 ms`) và `700` lượt (TB `3,72 ms` · max `26,64 ms` `<< 1.000 ms`).
 
 **Lời thoại**
@@ -557,7 +557,7 @@
 
 **Trên slide**
 
-- **Bảng 5.2 (4 nhóm ca biên):** Học phí ($P \in \{B, 1{,}25B, 1{,}5B, >1{,}5B\}$), $B = 0$ (HTTP 200), Kinh nghiệm bão hòa ($E \ge 8$) & Đánh giá `null` (`0,500`), Lịch rảnh & Phá hòa (`tutor_id`).
+- **4 nhóm ca biên:** Học phí ($P \in \{B, 1{,}25B, 1{,}5B, >1{,}5B\}$), $B = 0$ (HTTP 200), Kinh nghiệm bão hòa ($E \ge 8$) & Đánh giá `null` (`0,500`), Lịch rảnh & Phá hòa (`tutor_id`).
 - **Tính đơn điệu:** Tăng ngân sách $150.000 \to 200.000 \to 350.000\text{ VNĐ}$ ⇒ 100% ứng viên không giảm $S(g)$.
 
 **Lời thoại**
@@ -572,9 +572,9 @@
 
 **Trên slide**
 
-- **Hero Match (Bảng 5.3–5.4):** **`14 / 14` (`100%`)** khớp tập hợp & thứ tự Top-3 kỳ vọng (gồm `KB05` `no_match`, `KB14` #1 `GS-G03`).
+- **Đối khớp kịch bản:** **`14 / 14` (`100%`)** khớp tập hợp & thứ tự Top-3 kỳ vọng (gồm `KB05` `no_match`, `KB14` #1 `GS-G03`).
 - **3 phát hiện minh bạch:**
-  - `KB04`: Code tính đủ 4 tiêu chí (`0,886`/`0,786` theo biểu thức `5.1–5.2`), phát hiện bảng tính tay thiếu lịch.
+  - `KB04`: Code tính đủ 4 tiêu chí (`0,886`/`0,786`), phát hiện bảng tính tay thiếu thành phần lịch `s_avail`.
   - `KB09`: Điểm `0,9275` làm tròn biên IEEE 754 ra `0,927` (`QĐ-E`).
   - `KB02`, `KB12`: Đồng điểm tuyệt đối `GS-G11, GS-G12` (`0,88125`, `0,63125`), tách bằng `tutor_id` tăng dần.
 
@@ -590,7 +590,7 @@
 
 **Trên slide**
 
-- **Biểu đồ & Bảng 5.9 (`KB01`):** `#1 GS-G01` (`0,9375`), `#2 GS-G10` (`0,7450`), `#3 GS-T06 (*)` (`0,6250` — hồ sơ thực tế ẩn danh Mục 4.2, `notes: chưa có đánh giá`).
+- **Giải thích `KB01`:** `#1 GS-G01` (`0,9375`), `#2 GS-G10` (`0,7450`), `#3 GS-T06 (*)` (`0,6250` — hồ sơ công khai ẩn danh, học phí/lịch ước tính, `notes: chưa có đánh giá`).
 - **3 giá trị giải thích:** $\sum C_i = S(g)$ · Chỉ rõ điểm mất (`GS-G10` lệch quận, `GS-T06` vượt phí) · Trích câu `reason` tối đa 3 tiêu chí mạnh nhất.
 
 **Lời thoại**
@@ -605,8 +605,8 @@
 
 **Trên slide**
 
-- **Ổn định nội tại (Bảng 5.5–5.7):** `δ ∈ [0,25; 1,00]`: `0/14` đổi · `E_max ∈ {5..12}`: `1/14` (`KB10`: `GS-T06` vào thay `GS-G01` ở `10`, vượt `GS-G09` ở `12`) · Ngân sách `±20%`: `0/11` đổi.
-- **Nhạy đúng bộ ưu tiên (Bảng 5.8):** `1–2/14` kịch bản đổi (`KB01`, `KB10`) khi đổi 4 bộ mức ưu tiên.
+- **Ổn định nội tại:** `δ ∈ [0,25; 1,00]`: `0/14` đổi · `E_max ∈ {5..12}`: `1/14` (`KB10`: `GS-T06` vào thay `GS-G01` ở `10`, vượt `GS-G09` ở `12`) · Ngân sách `±20%`: `0/11` đổi.
+- **Nhạy đúng bộ ưu tiên:** `1–2/14` kịch bản đổi (`KB01`, `KB10`) khi đổi 4 bộ mức ưu tiên.
 
 **Lời thoại**
 
@@ -625,7 +625,7 @@
 - **Lộ trình:** 1. Tổng quan → 2. Lý thuyết & CN → 3. Phân tích & TK → 4. Xây dựng HT → 5. Kiểm thử & ĐG → `[6. Kết luận]`.
 - **Nội dung trọng tâm:**
   - Mở rộng GVHD (`19` truy vấn) & Vercel/Render.
-  - Tổng kết 4 mục tiêu & 6 Sprint (`Mục 6.1.1 & Quỹ 300 giờ — Bảng 1.2`).
+  - Tổng kết 4 mục tiêu & 6 Sprint (`Quỹ 300 giờ`).
   - 4 hạn chế kỹ thuật & 3 hướng phát triển.
 - **Câu hỏi dẫn dắt:** *Đồ án đã đạt những gì so với cam kết ban đầu và đâu là giới hạn cần nâng cấp ở giai đoạn sau?*
 
@@ -641,8 +641,8 @@
 
 **Trên slide**
 
-- **Mục tiêu học tập — Phương án 1 (Mục 6.1.2):** 3 chế độ gợi ý trên `CN01` (chế độ 3 đẩy Học phí `w = 3`, 4 tiêu chí giữ `w = 2`); thực nghiệm **19 truy vấn** (`14 KB + 5 truy vấn bổ sung`): **`3/19`** đổi hạng `2–3` (`KB10, TQ1, TQ2`), **`0/19`** đổi hạng `1`.
-- **Triển khai trực tuyến (Mục 6.1.3):** Vercel (`tutor-recommender.vercel.app`) & Render (`tutor-recommender-api.onrender.com`, lưu ý cold start `~30–40s`).
+- **Mục tiêu học tập — Phương án 1:** 3 chế độ gợi ý trên `CN01` (chế độ 3 đẩy Học phí `w = 3`, 4 tiêu chí giữ `w = 2`); thực nghiệm **19 truy vấn** (`14 KB + 5 truy vấn bổ sung`): **`3/19`** đổi hạng `2–3` (`KB10, TQ1, TQ2`), **`0/19`** đổi hạng `1`.
+- **Triển khai trực tuyến:** Vercel (`tutor-recommender.vercel.app`) & Render (`tutor-recommender-api.onrender.com`, lưu ý cold start `~30–40s`).
 
 **Lời thoại**
 
@@ -656,7 +656,7 @@
 
 **Trên slide**
 
-- **4 mục tiêu hoàn thành (Mục 6.1.1):**
+- **4 mục tiêu hoàn thành:**
   - Scoring thuần túy: 5 module độc lập, toàn bộ `backend/app/` phủ `97%`.
   - API REST chuẩn hóa: `41/41` bài kiểm thử API đạt (trong tổng `200/200` bài toàn hệ thống, `1,18s`), TestClient TB `3,54 ms`.
   - React 19 SPA trực tuyến: Live Vercel & Render, đủ `CN01–03` kèm `requestSeq`.
@@ -675,10 +675,10 @@
 
 **Trên slide**
 
-- **4 hạn chế (Mục 6.2.1):** Quy mô 16 hồ sơ mẫu (gồm 2 hồ sơ công khai ước tính `*`) · Tham số $\delta, E_{\max}$ đặt tay · Thiếu khảo sát người học thực · Khớp quận quy ước, chưa đo trễ mạng.
-- **3 hướng phát triển (Mục 6.2.2–6.2.3):**
+- **4 hạn chế:** Quy mô 16 hồ sơ mẫu (gồm 2 hồ sơ công khai ước tính `*`) · Tham số $\delta, E_{\max}$ đặt tay · Thiếu khảo sát người học thực · Khớp quận quy ước, chưa đo trễ mạng.
+- **3 hướng phát triển:**
   1. CSDL quan hệ, tài khoản, đặt lịch & đánh giá thật.
-  2. Khuyến nghị Hybrid [6] & LTR [7] từ phản hồi tương tác thực.
+  2. Khuyến nghị Hybrid & LTR từ phản hồi tương tác thực.
   3. Mở rộng Phương án 2 đưa *Cấp lớp*, trình độ & thế mạnh vào hàm điểm.
 
 **Lời thoại**
@@ -694,7 +694,7 @@
 **Trên slide**
 
 - **Lời cảm ơn:** Trân trọng cảm ơn **ThS. Lê Anh Nhã Uyên** và **Quý thầy cô Hội đồng**.
-- **Đề tài:** *HỆ THỐNG KHUYẾN NGHỊ GIA SƯ DỰA TRÊN PHƯƠNG PHÁP CONTENT-BASE FILTERING*.
+- **Đề tài:** *HỆ THỐNG KHUYẾN NGHỊ GIA SƯ DỰA TRÊN PHƯƠNG PHÁP CONTENT-BASED FILTERING*.
 - **Liên kết:** Vercel (`tutor-recommender.vercel.app`) · Render Swagger (`/docs`) · GitHub (`tnduckhmt2411011-design/tutor-recommender`).
 
 **Lời thoại**
@@ -705,7 +705,7 @@
 
 ## Phụ lục: Kiểm tra trước khi trình bày
 
-- [ ] Tên đề tài trên Slide 1 và Slide 40 giống nhau và khớp tuyệt đối với trang bìa báo cáo (`CONTENT-BASE FILTERING` ở tên đề tài đăng ký; `Content-Based Filtering` khi mô tả thuật toán).
+- [ ] Tên đề tài trên Slide 1 và Slide 40 giống nhau và khớp tuyệt đối với trang bìa báo cáo (`CONTENT-BASED FILTERING` thống nhất trên bìa, slide và toàn văn báo cáo).
 - [ ] Cả **6 slide giới thiệu đầu phần** (`Slide 3, 7, 11, 23, 30, 36`) thoáng mắt, dùng thanh định vị dọc đồng nhất và hoàn toàn không chứa hộp người trình bày hay thời lượng.
 - [ ] Toàn bộ số liệu trên Slide 31–35 và Slide 37 khớp 100% với Chương 5, Chương 6 và tệp `so-lieu-doi-chieu.csv`.
 - [ ] Các sơ đồ `Hình 3.2`, `Hình 3.3`, `Hình 3.4 & 3.5` được tách thoáng trên `Slide 20–22`, tối đa 2 ảnh/slide.

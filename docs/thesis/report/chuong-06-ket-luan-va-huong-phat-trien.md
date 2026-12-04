@@ -2,7 +2,7 @@
 
 ## 6.1. Kết quả đạt được
 
-Đến nay, đồ án đã hoàn thành các thành phần chính của đề tài “Hệ thống khuyến nghị gia sư dựa trên phương pháp Content-Base Filtering”. Cụ thể gồm có mô hình điểm, module tính điểm, dịch vụ API, giao diện minh họa và bộ kiểm thử tự động. Dưới đây là kết quả đối chiếu với bốn mục tiêu đã đặt ra ở Mục 1.4.
+Đến nay, đồ án đã hoàn thành các thành phần chính của đề tài “Hệ thống khuyến nghị gia sư dựa trên phương pháp Content-Based Filtering”. Cụ thể gồm có mô hình điểm, module tính điểm, dịch vụ API, giao diện minh họa và bộ kiểm thử tự động. Dưới đây là kết quả đối chiếu với bốn mục tiêu đã đặt ra ở Mục 1.4.
 
 ### 6.1.1. Đối chiếu kết quả thực hiện với bốn mục tiêu đề tài
 
